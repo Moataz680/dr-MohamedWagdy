@@ -36,9 +36,8 @@ dr-khaled/
 ├── js/
 │   └── main.js                 # Interactive behavior and contact configuration
 ├── images/
-│   ├── image.jpg               # Photo used in the hero section
+│   ├── doctor_image.png        # Doctor portrait used in the hero section
 │   ├── logo.svg                # Header/favicon logo
-│   ├── doctor.svg              # Unused doctor illustration placeholder
 │   ├── clinic-mohandseen.svg   # Mohandseen clinic illustration
 │   ├── clinic-nasrcity.svg     # Nasr City clinic illustration
 │   └── clinic-newcairo.svg     # Fifth Settlement clinic illustration
@@ -101,10 +100,10 @@ If you add a clinic, create both a tab and a matching panel, give them unique ma
 
 ### Images and logo
 
-- `images/image.jpg` is currently shown in the hero image area.
-- `images/doctor.svg` is a fallback illustration and is not currently used by the page.
-- To use a real doctor photo, place it in `images/`, then update the hero `<img src="...">` in `index.html` and write accurate Arabic `alt` text.
-- The three `clinic-*.svg` files are decorative illustrations. Replace them with optimized clinic photos if available, and update the `src` values in the relevant panels.
+- `images/doctor_image.png` is the doctor portrait currently shown in the hero section (`index.html`).
+- `images/logo.svg` is used for the browser favicon and the header brand mark.
+- `images/clinic-mohandseen.svg`, `images/clinic-nasrcity.svg`, and `images/clinic-newcairo.svg` are the clinic illustrations shown in their matching clinic panels.
+- To replace an image, put the new file in `images/`, update the corresponding `<img src="...">` or favicon path in `index.html`, and check that the alternative text is appropriate. The current clinic illustrations use empty `alt` text because they are decorative and the clinic names are already written next to them.
 
 ### Colors and layout
 
