@@ -1,3 +1,4 @@
+/* Design tokens: update these reusable colors before changing individual rules. */
 :root {
     --g: #12332D;
     --g2: #1d4a41;
@@ -10,17 +11,20 @@
     --line: #dde4df
 }
 
+/* Basic reset keeps sizing and default browser spacing predictable. */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0
 }
 
+/* Smooth anchor-link scrolling, leaving room for the sticky header. */
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 72px
 }
 
+/* Global typography and the page's default colors. */
 body {
     font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
     background: var(--bg);
@@ -29,6 +33,7 @@ body {
     font-size: clamp(16px, 1vw + 12px, 18px)
 }
 
+/* Headings and the brand use the decorative Arabic-friendly font. */
 h1,
 h2,
 h3,
@@ -37,30 +42,36 @@ h3,
     line-height: 1.25
 }
 
+/* Prevent images from overflowing their container and remove inline gaps. */
 img {
     max-width: 100%;
     display: block
 }
 
+/* Links inherit surrounding color until a component gives them a style. */
 a {
     color: inherit;
     text-decoration: none
 }
 
+/* A clear keyboard-only focus indicator supports keyboard navigation. */
 :focus-visible {
     outline: 3px solid var(--brass);
     outline-offset: 2px
 }
 
+/* Shared centered container that limits the content width. */
 .wrap {
     width: min(1100px, 100% - 2rem);
     margin-inline: auto
 }
 
+/* Consistent vertical space between major content sections. */
 section {
     padding: clamp(3rem, 7vw, 6rem) 0
 }
 
+/* Reusable section-heading and secondary-text styles. */
 h2 {
     font-size: clamp(1.8rem, 3.4vw, 2.6rem);
     margin-bottom: .6rem
@@ -71,6 +82,7 @@ h2 {
     max-width: 58ch
 }
 
+/* Shared button appearance for links and real button elements. */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -91,6 +103,7 @@ h2 {
     border-color: var(--brass-d)
 }
 
+/* The outline button is used on dark backgrounds and secondary actions. */
 .btn.out {
     background: transparent;
     color: inherit;
@@ -101,6 +114,7 @@ h2 {
     background: rgba(255, 255, 255, .1)
 }
 
+/* Sticky site header remains visible while visitors scroll. */
 header {
     position: sticky;
     top: 0;
@@ -109,6 +123,7 @@ header {
     color: #fff
 }
 
+/* Header layout: brand uses auto margin to sit on the inline edge in both directions. */
 .bar {
     display: flex;
     align-items: center;
@@ -130,6 +145,7 @@ header {
     height: 34px
 }
 
+/* Desktop navigation and subtle link hover state. */
 nav {
     display: flex;
     gap: 1.4rem
@@ -144,6 +160,7 @@ nav a:hover {
     color: #D9BF8F
 }
 
+/* Language and menu controls share a compact outlined treatment. */
 .lang,
 .menu {
     background: none;
@@ -164,6 +181,7 @@ nav a:hover {
     padding: .45rem 1.1rem
 }
 
+/* Hero section: dark background, two-column layout, and profile image. */
 .hero {
     background: var(--g);
     color: #fff;
@@ -199,12 +217,14 @@ nav a:hover {
     margin-bottom: 1.6rem
 }
 
+/* Action buttons wrap cleanly when there is not enough horizontal room. */
 .cta {
     display: flex;
     flex-wrap: wrap;
     gap: .8rem
 }
 
+/* Optional statistic row (not currently used in index.html). */
 .nums {
     display: flex;
     gap: clamp(1rem, 3vw, 2.5rem);
@@ -226,6 +246,7 @@ nav a:hover {
     opacity: .8
 }
 
+/* Crops the hero photo into a responsive rounded portrait frame. */
 .arch {
     border-radius: 40px ;
     overflow: hidden;
@@ -242,12 +263,14 @@ nav a:hover {
     object-fit: cover
 }
 
+/* Biography and timeline sit side-by-side on larger screens. */
 .about .wrap {
     display: grid;
     grid-template-columns: .9fr 1.1fr;
     gap: 3rem
 }
 
+/* Timeline line, markers, and years. Logical properties support RTL/LTR. */
 .tl {
     list-style: none;
     border-inline-start: 2px solid var(--line);
@@ -279,6 +302,7 @@ nav a:hover {
     font-size: 1.15rem
 }
 
+/* Services use a light sage surface and simple dividing lines. */
 .sv {
     background: var(--sage)
 }
@@ -306,6 +330,7 @@ nav a:hover {
     color: var(--mut)
 }
 
+/* Clinic switcher controls and their selected state. */
 .tabs {
     display: flex;
     gap: .5rem;
@@ -330,6 +355,7 @@ nav a:hover {
     border-color: var(--g)
 }
 
+/* A selected clinic panel pairs information with an embedded map. */
 .panel {
     display: grid;
     grid-template-columns: .8fr 1.2fr;
@@ -340,6 +366,7 @@ nav a:hover {
     overflow: hidden
 }
 
+/* The HTML hidden attribute controls which clinic content is visible. */
 .panel[hidden] {
     display: none
 }
@@ -375,6 +402,7 @@ nav a:hover {
     background: var(--sage)
 }
 
+/* Booking section contrasts the information area with a white form card. */
 .bk {
     background: var(--g);
     color: #fff
@@ -397,6 +425,7 @@ nav a:hover {
     color: #c8d4cf
 }
 
+/* Form fields use a vertical grid for readable labels and controls. */
 form {
     display: grid;
     gap: 1rem;
@@ -424,6 +453,7 @@ textarea {
     color: var(--tx)
 }
 
+/* Native expandable FAQ items need very little custom styling. */
 details {
     border-bottom: 1px solid var(--line);
     padding: 1rem 0
@@ -440,6 +470,7 @@ details p {
     margin-top: .5rem
 }
 
+/* Footer and mobile contact dock. The dock is enabled in the mobile query. */
 footer {
     background: #0b221e;
     color: #b9c7c2;
@@ -452,6 +483,7 @@ footer {
     display: none
 }
 
+/* At tablet/mobile widths, stack columns and reveal mobile-only controls. */
 @media(max-width:860px) {
 
     .hero .wrap,
@@ -522,6 +554,7 @@ footer {
     }
 }
 
+/* Respect visitors who ask their operating system for reduced motion. */
 @media(prefers-reduced-motion:reduce) {
     * {
         scroll-behavior: auto !important;

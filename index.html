@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
+    <!-- Document metadata, fonts, and the single site stylesheet. -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>د. خالد المنشاوي | استشاري جراحة العظام والمفاصل</title>
@@ -17,6 +18,7 @@
   </head>
 
   <body>
+    <!-- Sticky header: brand, in-page navigation, language control, and mobile menu. -->
     <header>
       <div class="wrap bar">
         <a class="brand serif" href="#top"
@@ -42,11 +44,12 @@
       </div>
     </header>
     <main id="top">
+      <!-- Hero: first introduction and primary contact actions. -->
       <section class="hero">
         <div class="wrap">
           <div class="arch">
             <img
-              src="images/image.jpg"
+              src="images/doctor_image.png"
               alt="د. خالد المنشاوي"
               width="400"
               height="480"
@@ -54,7 +57,8 @@
           </div>
 
           <div class="txt">
-            <h1 id="data-en" ="Dr. Khaled El-Menshawy">د. خالد المنشاوي</h1>
+            <!-- data-en holds the English equivalent used by js/main.js. -->
+            <h1 data-en="Dr. Khaled El-Menshawy">د. خالد المنشاوي</h1>
             <p class="kick" data-en="Consultant Orthopedic Surgeon">
               استشاري جراحة العظام والمفاصل والعمود الفقري
             </p>
@@ -75,6 +79,7 @@
         </div>
       </section>
       <section id="about" class="about">
+        <!-- About section: short biography and professional timeline. -->
         <div class="wrap">
           <div>
             <h2 data-en="About the doctor">عن الدكتور</h2>
@@ -121,6 +126,7 @@
         </div>
       </section>
       <section id="services" class="sv">
+        <!-- Services section: each row names a treatment area and brief description. -->
         <div class="wrap">
           <h2 data-en="Services">الخدمات</h2>
           <p class="sub" data-en="Everything you may need, in one place.">
@@ -169,6 +175,7 @@
         </div>
       </section>
       <section id="clinics">
+        <!-- Clinic tabs. Every aria-controls value must match its panel id below. -->
         <div class="wrap">
           <h2 data-en="Clinics">العيادات</h2>
           <p class="sub" data-en="Pick the clinic nearest to you.">
@@ -205,6 +212,7 @@
             </button>
           </div>
           <div class="panel" role="tabpanel" id="pm" aria-labelledby="tm">
+            <!-- Mohandseen clinic details and embedded Google map. -->
             <div class="info">
               <img
                 src="images/clinic-mohandseen.svg"
@@ -260,6 +268,7 @@
             aria-labelledby="tn"
             hidden
           >
+            <!-- Nasr City clinic details; hidden until its tab is selected. -->
             <div class="info">
               <img
                 src="images/clinic-nasrcity.svg"
@@ -313,6 +322,7 @@
             aria-labelledby="tf"
             hidden
           >
+            <!-- Fifth Settlement clinic details; hidden until its tab is selected. -->
             <div class="info">
               <img
                 src="images/clinic-newcairo.svg"
@@ -364,6 +374,7 @@
       
       
       <section id="booking" class="bk">
+        <!-- Booking form: JavaScript turns the entered values into a WhatsApp message. -->
         <div class="wrap">
           <div>
             <h2 data-en="How to book">إزاي تحجز؟</h2>
@@ -421,6 +432,7 @@
 
 
       <section id="faq">
+        <!-- Native details/summary elements create accessible expandable questions. -->
         <div class="wrap">
           <h2 data-en="Common questions">أسئلة شائعة</h2>
           <details>
@@ -462,6 +474,7 @@
         </div>
       </section>
     </main>
+    <!-- Footer contains the legal notice. -->
     <footer>
       <div class="wrap">
         <p data-en="© 2026 Dr. Khaled El-Menshawy. All rights reserved.">
@@ -469,10 +482,12 @@
         </p>
       </div>
     </footer>
+    <!-- Mobile-only fixed contact bar; CSS displays it below 860px. -->
     <div class="dock">
       <a class="btn out" data-tel href="#" data-en="Call">اتصل</a
       ><a class="btn" data-wa href="#" data-en="WhatsApp">واتساب</a>
     </div>
+    <!-- Load interactive behavior after the page markup so all elements exist. -->
     <script src="js/main.js"></script>
   </body>
 </html>
