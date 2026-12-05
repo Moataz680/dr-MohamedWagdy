@@ -41,8 +41,9 @@ h3,
     font-family: 'El Messiri', 'Tajawal', Georgia, serif;
     line-height: 1.25
 }
-
-/* Prevent images from overflowing their container and remove inline gaps. */
+h1 {
+  font-size: clamp(1.8rem, 3.7vw, 2.5rem) !important;
+}/* Prevent images from overflowing their container and remove inline gaps. */
 img {
     max-width: 100%;
     display: block

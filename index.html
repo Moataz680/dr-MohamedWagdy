@@ -371,24 +371,33 @@
           </div>
         </div>
       </section>
-      
-      
+
       <section id="booking" class="bk">
         <!-- Booking form: JavaScript turns the entered values into a WhatsApp message. -->
         <div class="wrap">
           <div>
             <h2 data-en="How to book">إزاي تحجز؟</h2>
-            <p class="sub" style="font-size: x-large;" data-en="Three simple steps. No account needed.">
-              ٣ خطوات بسيطة. مش محتاج حساب.
+            <p
+              class="sub"
+              style="font-size: x-large"
+              data-en="Three simple steps"
+            >
+              ٣ خطوات بسيطة
             </p>
             <ol>
-              <li data-en="Fill in the form."; style="font-size: x-large;">املأ البيانات في النموذج.</li>
-              <li 
-                data-en="Press the button. WhatsApp opens with your message ready." style="font-size: x-large;"
+              <li data-en="Fill in the form." style="font-size: x-large">
+                املأ البيانات في النموذج.
+              </li>
+              <li
+                data-en="Press the button. WhatsApp opens with your message ready."
+                style="font-size: x-large"
               >
                 اضغط الزر وهيفتح واتساب برسالتك جاهزة.
               </li>
-              <li data-en="We reply with the exact time of your visit." style="font-size: x-large;">
+              <li
+                data-en="We reply with the exact time of your visit."
+                style="font-size: x-large"
+              >
                 هنرد عليك بميعاد الكشف المؤكد.
               </li>
             </ol>
@@ -429,7 +438,6 @@
           </form>
         </div>
       </section>
-
 
       <section id="faq">
         <!-- Native details/summary elements create accessible expandable questions. -->
@@ -487,7 +495,8 @@
       <a class="btn out" data-tel href="#" data-en="Call">اتصل</a
       ><a class="btn" data-wa href="#" data-en="WhatsApp">واتساب</a>
     </div>
-    <!-- Load interactive behavior after the page markup so all elements exist. -->
+    <!-- Load site data first, then interactive behavior so all elements exist. -->
+    <script src="js/data.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>
