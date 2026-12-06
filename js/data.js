@@ -104,21 +104,21 @@ const SOCIAL_LINKS = [
   {
     id: "facebook",
     label: { ar: "فيسبوك", en: "Facebook" },
-    url: "https://tiktok.com/",
+    url: "https://www.facebook.com/",
   },
   {
     id: "instagram",
     label: { ar: "إنستجرام", en: "Instagram" },
-    url: "https://instagram.com/",
+    url: "https://www.instagram.com/",
   },
   {
     id: "tiktok",
     label: { ar: "تيك توك", en: "TikTok" },
-    url: "https://tiktok.com/",
+    url: "https://www.tiktok.com/",
   },
   {
-    id: "gmail",
-    label: { ar: "جيميل", en: "Gmail" },
+    id: "email",
+    label: { ar: "ايميل", en: "Email" },
     url: CONTACT.email,
   },
 ];
@@ -436,7 +436,7 @@ const SITE_DATA = {
 
   footer: {
     socialLabel: {
-      ar: "ابقَ على تواصل",
+      ar: "ابق علي تواصل",
       en: "Stay connected",
     },
     socialSubtitle: {
