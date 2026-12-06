@@ -1,16 +1,14 @@
 /*
-  =============================================================================
-  MAIN INTERACTIVE SCRIPT
-  =============================================================================
-  Reads all content and contact details from SITE_DATA (defined in js/data.js),
-  renders dynamic sections, handles Arabic/English switching with localStorage,
-  manages clinic tabs, mobile menu, telephone links, and WhatsApp booking.
-  =============================================================================
+  MAIN SCRIPT - logic only. Do NOT put doctor/clinic content here:
+  everything editable lives in js/data.js (loaded first by index.html).
 */
-
-// Short DOM helpers.
 const $ = (s, r = document) => r.querySelector(s);
 const all = (s, r = document) => Array.from(r.querySelectorAll(s));
+const D = SITE_DATA;
+const STORAGE_KEY = "lang";
+
+// index.html already applied the saved language to <html> before first paint.
+let lang = document.documentElement.lang === "en" ? "en" : "ar";
 
 const SOCIAL_ICONS = {
   facebook:
@@ -23,509 +21,394 @@ const SOCIAL_ICONS = {
     "M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z",
 };
 
-function createSocialIcon(id) {
-  const pathData = SOCIAL_ICONS[id];
-  if (!pathData) return null;
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+/* Helpers ------------------------------------------------------------------ */
+function el(tag, attrs = {}) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v !== undefined && v !== null) node.setAttribute(k, v);
+  }
+  return node;
+}
+
+// Store both languages on the node and show the active one.
+function tr(node, copy) {
+  if (!node || !copy) return node;
+  node.dataset.ar = copy.ar ?? "";
+  node.dataset.en = copy.en ?? copy.ar ?? "";
+  node.textContent = node.dataset[lang];
+  return node;
+}
+
+const fromPath = (path) => path.split(".").reduce((o, k) => o?.[k], D);
+
+function icon(id) {
+  const d = SOCIAL_ICONS[id];
+  if (!d) return null;
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("aria-hidden", "true");
-  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute("d", pathData);
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", d);
   svg.append(path);
   return svg;
 }
 
-function formatSocialUrl(item, activeLang = "ar") {
+/* Phone / WhatsApp / email links ------------------------------------------- */
+function toIntl(raw, cc = "20") {
+  const s = String(raw || "").trim();
+  const digits = s.replace(/\D/g, "");
+  if (!digits) return "";
+  if (s.startsWith("+")) return digits;
+  if (digits.startsWith("00")) return digits.slice(2);
+  if (digits.startsWith("0") && cc) return cc + digits.slice(1);
+  return digits;
+}
+const telHref = (raw) => {
+  const n = toIntl(raw, D.contact.countryCode);
+  return n ? "tel:+" + n : "#";
+};
+const wa = (text) =>
+  "https://wa.me/" +
+  toIntl(D.contact.whatsappNumber, D.contact.countryCode) +
+  (text ? "?text=" + encodeURIComponent(text) : "");
+
+// mailto: opens the phone's own mail app (Gmail app, Outlook...) so sending works.
+function socialHref(item) {
   const raw = String(item.url || "").trim();
   if (!raw) return "";
-  const isEmail =
-    item.id === "gmail" ||
-    raw.toLowerCase().startsWith("mailto:") ||
-    (raw.includes("@") && !raw.startsWith("http"));
-  if (isEmail) {
-    const email = raw.replace(/^mailto:/i, "").split("?")[0];
-    if (!email) return "";
-    const subject =
-      activeLang === "ar"
-        ? `استفسار / حجز موعد - ${SITE_DATA.hero.name.ar}`
-        : `Inquiry / Appointment - ${SITE_DATA.hero.name.en}`;
-    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(subject)}`;
-  }
-  return raw;
+  const isEmail = /^mailto:/i.test(raw) || (raw.includes("@") && !/^https?:/i.test(raw));
+  if (!isEmail) return raw;
+  const email = raw.replace(/^mailto:/i, "").split("?")[0];
+  if (!email) return "";
+  return `mailto:${email}?subject=${encodeURIComponent(D.contact.emailSubject[lang])}`;
 }
 
-// Create an element with optional attributes and text.
-function el(tag, attrs = {}, text = "") {
-  const node = document.createElement(tag);
-  Object.entries(attrs).forEach(([key, value]) => {
-    if (value !== undefined && value !== null) {
-      node.setAttribute(key, value);
+const fill = (tpl, vars) =>
+  Object.entries(vars).reduce((t, [k, v]) => t.replaceAll(`{${k}}`, v), tpl);
+
+const EMAIL_DIALOG_CSS = `
+.mail-dlg{border:0;border-radius:12px;padding:1.5rem;width:min(340px,calc(100% - 2rem));background:#fff;color:#1b2422;margin:auto;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.mail-dlg[open]{display:grid;gap:.75rem;text-align:center}
+.mail-dlg::backdrop{background:rgba(0,0,0,.55)}
+.mail-dlg h3{font-size:1.25rem;margin:0}
+.mail-dlg .btn{width:100%}
+.mail-dlg .btn.out{color:#12332D}
+.mail-dlg .btn.out:hover{background:#E6ECE8}
+.mail-addr{font-weight:700;word-break:break-all;user-select:all;margin:0}
+`;
+
+// Email options window: works whether or not the device has a mail app set up.
+let emailDlg;
+function openEmailDialog() {
+  const item = D.footer.socialLinks.find((i) => i.id === "email");
+  const email = String(item?.url || "").replace(/^mailto:/i, "").split("?")[0];
+  if (!email) return;
+  const T = D.emailDialog;
+  const subject = encodeURIComponent(D.contact.emailSubject[lang]);
+  if (!emailDlg) {
+    const style = document.createElement("style");
+    style.textContent = EMAIL_DIALOG_CSS;
+    document.head.append(style);
+    emailDlg = el("dialog", { class: "mail-dlg" });
+    document.body.append(emailDlg);
+    emailDlg.addEventListener("click", (e) => {
+      if (e.target === emailDlg) emailDlg.close();
+    });
+  }
+  const text = (node, t) => ((node.textContent = t), node);
+  const addr = text(el("p", { class: "mail-addr", dir: "ltr" }), email);
+  const app = text(el("a", { class: "btn", href: `mailto:${email}?subject=${subject}` }), T.openApp[lang]);
+  const gmail = text(
+    el("a", {
+      class: "btn",
+      target: "_blank",
+      rel: "noopener",
+      href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${subject}`,
+    }),
+    T.openGmail[lang],
+  );
+  const copy = text(el("button", { class: "btn out", type: "button" }), T.copy[lang]);
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      copy.textContent = T.copied[lang];
+    } catch (e) {
+      const r = document.createRange(); // clipboard blocked: select the text instead
+      r.selectNodeContents(addr);
+      getSelection().removeAllRanges();
+      getSelection().addRange(r);
     }
   });
-  if (text) node.textContent = text;
-  return node;
+  const close = text(el("button", { class: "btn out", type: "button" }), T.close[lang]);
+  close.addEventListener("click", () => emailDlg.close());
+  emailDlg.replaceChildren(text(el("h3"), T.title[lang]), addr, app, gmail, copy, close);
+  if (emailDlg.showModal) emailDlg.showModal();
+  else emailDlg.setAttribute("open", "");
 }
 
-// Attach bilingual dataset attributes (ar / en) and set initial Arabic text.
-function setBilingual(node, copy) {
-  if (!node || !copy) return node;
-  node.dataset.ar = copy.ar;
-  node.dataset.en = copy.en;
-  node.textContent = copy.ar;
-  return node;
+function openWhatsApp(url) {
+  const w = window.open(url, "_blank");
+  if (w) w.opener = null;
+  else location.href = url; // popup blocked: open in the same tab
 }
 
-/* Render content from SITE_DATA -------------------------------------------- */
+/* Render everything from SITE_DATA ----------------------------------------- */
 function renderSite() {
-  if (typeof SITE_DATA === "undefined") return;
+  $(".brand img").src = D.header.logo;
+  const favicon = $('link[rel="icon"]');
+  if (favicon) favicon.href = D.header.logo;
 
-  // Header
-  const brandImg = $(".brand img");
-  if (brandImg) brandImg.src = SITE_DATA.header.logo;
-  setBilingual($(".brand span"), SITE_DATA.header.brandName);
-  setBilingual($("header .bar > .btn[data-wa]"), SITE_DATA.header.bookButton);
+  all("[data-i18n]").forEach((n) => tr(n, fromPath(n.dataset.i18n)));
 
-  const nav = $("#nav");
-  if (nav) {
-    nav.replaceChildren(
-      ...SITE_DATA.header.navLinks.map((item) =>
-        setBilingual(el("a", { href: item.href }), item.label),
-      ),
-    );
-  }
-
-  // Hero
   const heroImg = $(".hero .arch img");
-  if (heroImg) {
-    heroImg.src = SITE_DATA.hero.image;
-    heroImg.alt = SITE_DATA.hero.imageAlt.ar;
-  }
-  setBilingual($(".hero h1"), SITE_DATA.hero.name);
-  setBilingual($(".hero .kick"), SITE_DATA.hero.title);
-  setBilingual($(".hero .txt > p:not(.kick)"), SITE_DATA.hero.bio);
-  setBilingual($(".hero .cta [data-wa]"), SITE_DATA.hero.whatsappCta);
-  setBilingual($(".hero .cta [data-tel]"), SITE_DATA.hero.callCta);
+  heroImg.src = D.hero.image;
 
-  // About & Timeline
-  setBilingual($("#about h2"), SITE_DATA.about.heading);
-  setBilingual($("#about .sub"), SITE_DATA.about.summary);
-  const timeline = $("#about .tl");
-  if (timeline) {
-    timeline.replaceChildren(
-      ...SITE_DATA.about.timeline.map((item) => {
-        const li = el("li");
-        li.append(el("b", {}, item.year), setBilingual(el("span"), item.text));
-        return li;
-      }),
-    );
-  }
+  $("#nav").replaceChildren(
+    ...D.header.navLinks.map((i) => tr(el("a", { href: i.href }), i.label)),
+  );
 
-  // Services
-  setBilingual($("#services h2"), SITE_DATA.services.heading);
-  setBilingual($("#services .sub"), SITE_DATA.services.subtitle);
-  const rows = $("#services .rows");
-  if (rows) {
-    rows.replaceChildren(
-      ...SITE_DATA.services.items.map((item) => {
-        const row = el("div", { class: "row" });
-        row.append(
-          setBilingual(el("h3"), item.title),
-          setBilingual(el("p"), item.description),
-        );
-        return row;
-      }),
-    );
-  }
+  $("#timeline").replaceChildren(
+    ...D.about.timeline.map((i) => {
+      const li = el("li");
+      const year = el("b");
+      year.textContent = i.year;
+      li.append(year, tr(el("span"), i.text));
+      return li;
+    }),
+  );
 
-  // Clinics
-  setBilingual($("#clinics h2"), SITE_DATA.clinics.heading);
-  setBilingual($("#clinics .sub"), SITE_DATA.clinics.subtitle);
-  const clinicsWrap = $("#clinics .wrap");
-  const tabsContainer = $("#clinics .tabs");
-  if (clinicsWrap && tabsContainer) {
-    all(".panel", clinicsWrap).forEach((panel) => panel.remove());
+  $("#service-list").replaceChildren(
+    ...D.services.items.map((i) => {
+      const row = el("div", { class: "row" });
+      row.append(tr(el("h3"), i.title), tr(el("p"), i.description));
+      return row;
+    }),
+  );
 
-    const labels = SITE_DATA.clinics.labels;
-    const tabs = [];
+  renderClinics();
 
-    SITE_DATA.clinics.items.forEach((clinic, index) => {
-      const isFirst = index === 0;
-      const tabId = `tab-${clinic.id}`;
-      const panelId = `panel-${clinic.id}`;
+  $("#steps").replaceChildren(...D.booking.steps.map((s) => tr(el("li"), s)));
 
-      const tab = setBilingual(
+  $("#c").replaceChildren(
+    ...D.clinics.items.map((c) => tr(el("option", { value: c.id }), c.tabName)),
+  );
+
+  $("#faq-list").replaceChildren(
+    ...D.faq.items.map((i) => {
+      const d = el("details");
+      d.append(tr(el("summary"), i.question), tr(el("p"), i.answer));
+      return d;
+    }),
+  );
+
+  const links = (D.footer.socialLinks || []).filter((i) => socialHref(i));
+  $(".social-wrap").hidden = links.length === 0;
+  $("#social").replaceChildren(
+    ...links.map((item) => {
+      const href = socialHref(item);
+      const ext = /^https?:/i.test(href);
+      const a = el("a", {
+        class: "social-link",
+        href,
+        "data-social-id": item.id,
+        ...(ext ? { target: "_blank", rel: "noopener" } : {}),
+      });
+      const ic = icon(item.id);
+      if (ic) a.append(ic);
+      a.append(tr(el("span"), item.label));
+      return a;
+    }),
+  );
+}
+
+function renderClinics() {
+  const L = D.clinics.labels;
+  const tabs = [];
+  const panels = [];
+
+  D.clinics.items.forEach((c, i) => {
+    const first = i === 0;
+    const q = encodeURIComponent(c.mapQuery || c.address.en);
+    const directions = c.directionsUrl || `https://www.google.com/maps/search/?api=1&query=${q}`;
+    const embed = c.mapEmbedUrl || `https://maps.google.com/maps?q=${q}&output=embed`;
+    const phone = c.phone || D.contact.mainPhone;
+
+    tabs.push(
+      tr(
         el("button", {
           class: "tab",
           type: "button",
           role: "tab",
-          id: tabId,
-          "aria-selected": String(isFirst),
-          "aria-controls": panelId,
+          id: `tab-${c.id}`,
+          "aria-selected": String(first),
+          "aria-controls": `panel-${c.id}`,
+          tabindex: first ? "0" : "-1",
         }),
-        clinic.tabName,
-      );
-      tabs.push(tab);
+        c.tabName,
+      ),
+    );
 
-      const panel = el("div", {
-        class: "panel",
-        role: "tabpanel",
-        id: panelId,
-        "aria-labelledby": tabId,
-      });
-      if (!isFirst) panel.hidden = true;
+    const panel = el("div", {
+      class: "panel",
+      role: "tabpanel",
+      id: `panel-${c.id}`,
+      "aria-labelledby": `tab-${c.id}`,
+    });
+    panel.hidden = !first;
 
-      const info = el("div", { class: "info" });
-      const img = el("img", {
-        src: clinic.image,
-        alt: "",
-        loading: "lazy",
-        width: "640",
-        height: "320",
-      });
-      const title = setBilingual(el("h3"), clinic.clinicName);
+    const info = el("div", { class: "info" });
+    const img = el("img", { src: c.image, alt: "", loading: "lazy", width: "640", height: "320" });
 
-      const dl = el("dl");
-      const addrRow = el("div");
-      addrRow.append(
-        setBilingual(el("dt"), labels.address),
-        setBilingual(el("dd"), clinic.address),
-      );
-      const hoursRow = el("div");
-      hoursRow.append(
-        setBilingual(el("dt"), labels.hours),
-        setBilingual(el("dd"), clinic.hours),
-      );
-      const clinicPhone = clinic.phone || SITE_DATA.contact.mainPhone;
-      const phoneRow = el("div");
-      const phoneDd = el("dd", { dir: "ltr" });
-      phoneDd.append(
-        el(
-          "a",
-          { href: toTelHref(clinicPhone, SITE_DATA.contact.countryCode) },
-          clinicPhone,
-        ),
-      );
-      phoneRow.append(setBilingual(el("dt"), labels.phone), phoneDd);
-      dl.append(addrRow, hoursRow, phoneRow);
+    const row = (label, valueNode) => {
+      const wrap = el("div");
+      wrap.append(tr(el("dt"), label), valueNode);
+      return wrap;
+    };
+    const phoneDd = el("dd", { dir: "ltr" });
+    const phoneLink = el("a", { href: telHref(phone) });
+    phoneLink.textContent = phone;
+    phoneDd.append(phoneLink);
+    const dl = el("dl");
+    dl.append(row(L.address, tr(el("dd"), c.address)), row(L.hours, tr(el("dd"), c.hours)), row(L.phone, phoneDd));
 
-      const cta = el("div", { class: "cta" });
-      const bookBtn = setBilingual(
+    const cta = el("div", { class: "cta" });
+    cta.append(
+      tr(
         el("a", {
           class: "btn",
-          "data-wa": "",
-          "data-clinic-ar": clinic.clinicName.ar,
-          "data-clinic-en": clinic.clinicName.en,
           href: "#",
+          "data-wa": "",
+          "data-clinic-ar": c.tabName.ar,
+          "data-clinic-en": c.tabName.en,
         }),
-        labels.bookHere,
-      );
-      const dirBtn = setBilingual(
-        el("a", {
-          class: "btn out",
-          style: "color: var(--g)",
-          target: "_blank",
-          rel: "noopener",
-          href: clinic.directionsUrl,
-        }),
-        labels.directions,
-      );
-      cta.append(bookBtn, dirBtn);
-
-      info.append(img, title, dl, cta);
-
-      const iframe = el("iframe", {
-        loading: "lazy",
-        title: clinic.clinicName.en,
-        src: clinic.mapEmbedUrl,
-      });
-
-      panel.append(info, iframe);
-      clinicsWrap.append(panel);
-    });
-
-    tabsContainer.replaceChildren(...tabs);
-  }
-
-  // Booking section & form
-  setBilingual($("#booking h2"), SITE_DATA.booking.heading);
-  setBilingual($("#booking .sub"), SITE_DATA.booking.subtitle);
-  const stepsList = $("#booking ol");
-  if (stepsList) {
-    stepsList.replaceChildren(
-      ...SITE_DATA.booking.steps.map((step) => setBilingual(el("li"), step)),
+        L.bookHere,
+      ),
+      tr(
+        el("a", { class: "btn out", style: "color: var(--g)", target: "_blank", rel: "noopener", href: directions }),
+        L.directions,
+      ),
     );
-  }
+    info.append(img, tr(el("h3"), c.clinicName), dl, cta);
 
-  const form = $("#form");
-  if (form) {
-    setBilingual($("#n")?.parentElement?.querySelector("span"), SITE_DATA.booking.form.nameLabel);
-    setBilingual($("#p")?.parentElement?.querySelector("span"), SITE_DATA.booking.form.phoneLabel);
-    setBilingual($("#c")?.parentElement?.querySelector("span"), SITE_DATA.booking.form.clinicLabel);
-    setBilingual($("#m")?.parentElement?.querySelector("span"), SITE_DATA.booking.form.noteLabel);
-    setBilingual($("button[type='submit']", form), SITE_DATA.booking.form.submitButton);
-
-    const clinicSelect = $("#c");
-    if (clinicSelect) {
-      clinicSelect.replaceChildren(
-        ...SITE_DATA.clinics.items.map((clinic) =>
-          setBilingual(
-            el("option", { value: clinic.tabName.ar }),
-            clinic.tabName,
-          ),
-        ),
-      );
-    }
-  }
-
-  // FAQ
-  setBilingual($("#faq h2"), SITE_DATA.faq.heading);
-  const faqWrap = $("#faq .wrap");
-  if (faqWrap) {
-    all("details", faqWrap).forEach((d) => d.remove());
-    SITE_DATA.faq.items.forEach((item) => {
-      const details = el("details");
-      details.append(
-        setBilingual(el("summary"), item.question),
-        setBilingual(el("p"), item.answer),
-      );
-      faqWrap.append(details);
+    const iframe = el("iframe", {
+      loading: "lazy",
+      src: embed,
+      "data-title-ar": c.clinicName.ar,
+      "data-title-en": c.clinicName.en,
     });
-  }
+    panel.append(info, iframe);
+    panels.push(panel);
+  });
 
-  // Footer & mobile dock
-  setBilingual($("footer .social-title"), SITE_DATA.footer.socialLabel);
-  setBilingual($("footer .social-sub"), SITE_DATA.footer.socialSubtitle);
-  const socialContainer = $("#social");
-  const socialWrap = $(".social-wrap");
-  if (socialContainer) {
-    const activeLinks = (SITE_DATA.footer.socialLinks || [])
-      .map((item) => ({ item, href: formatSocialUrl(item) }))
-      .filter(({ href }) => Boolean(href));
+  $("#tabs").replaceChildren(...tabs);
+  $("#panels").replaceChildren(...panels);
 
-    if (socialWrap) socialWrap.hidden = activeLinks.length === 0;
-
-    socialContainer.replaceChildren(
-      ...activeLinks.map(({ item, href }) => {
-        const isExternal = href.startsWith("http");
-        const link = el("a", {
-          class: "social-link",
-          href,
-          "aria-label": item.label.ar,
-          title: item.label.ar,
-          "data-social-id": item.id,
-          "data-label-ar": item.label.ar,
-          "data-label-en": item.label.en,
-          ...(isExternal ? { target: "_blank", rel: "noopener" } : {}),
-        });
-        const icon = createSocialIcon(item.id);
-        if (icon) link.append(icon);
-        link.append(setBilingual(el("span"), item.label));
-        return link;
-      }),
-    );
-  }
-  setBilingual(
-    $("footer .wrap > p:not(.social-title)"),
-    SITE_DATA.footer.copyright,
-  );
-  setBilingual($(".dock [data-tel]"), SITE_DATA.dock.call);
-  setBilingual($(".dock [data-wa]"), SITE_DATA.dock.whatsapp);
+  const activate = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      $("#" + t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => activate(t));
+    t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const step = (e.key === "ArrowRight" ? 1 : -1) * (lang === "ar" ? -1 : 1);
+      activate(tabs[(i + step + tabs.length) % tabs.length], true);
+    });
+  });
 }
 
-renderSite();
-
-/* Contact links ------------------------------------------------------------ */
-// Normalize a phone number (e.g. "0100 000 0001") into international digits for wa.me.
-function toInternationalDigits(rawPhone, countryCode = "20") {
-  const cleaned = String(rawPhone || "").trim();
-  const digits = cleaned.replace(/\D/g, "");
-  if (!digits) return "";
-  if (cleaned.startsWith("+")) return digits;
-  if (digits.startsWith("00")) return digits.slice(2);
-  if (digits.startsWith("0") && countryCode) {
-    return countryCode + digits.slice(1);
-  }
-  return digits;
-}
-
-function toTelHref(rawPhone, countryCode = "20") {
-  const intl = toInternationalDigits(rawPhone, countryCode);
-  return intl ? "tel:+" + intl : "#";
-}
-
-// Build a WhatsApp URL. encodeURIComponent makes message text safe for a URL.
-const wa = (t) =>
-  "https://wa.me/" +
-  toInternationalDigits(
-    SITE_DATA.contact.whatsappNumber,
-    SITE_DATA.contact.countryCode,
-  ) +
-  (t ? "?text=" + encodeURIComponent(t) : "");
-
-function formatTemplate(template, vars) {
-  return Object.entries(vars).reduce(
-    (text, [key, value]) => text.replaceAll(`{${key}}`, value),
-    template,
-  );
-}
-
-function updateContactLinks(activeLang) {
-  const messages = SITE_DATA.contact.whatsappMessages;
+/* Language ----------------------------------------------------------------- */
+function updateContactLinks() {
+  const msgs = D.contact.whatsappMessages;
   all("[data-wa]").forEach((a) => {
-    const clinicName =
-      activeLang === "ar" ? a.dataset.clinicAr : a.dataset.clinicEn;
-    const text = clinicName
-      ? formatTemplate(messages.clinic[activeLang], { clinic: clinicName })
-      : messages.general[activeLang];
-    a.href = wa(text);
+    const clinic = lang === "ar" ? a.dataset.clinicAr : a.dataset.clinicEn;
+    a.href = wa(clinic ? fill(msgs.clinic[lang], { clinic }) : msgs.general[lang]);
     a.target = "_blank";
     a.rel = "noopener";
   });
-
-  const telHref = toTelHref(
-    SITE_DATA.contact.mainPhone,
-    SITE_DATA.contact.countryCode,
-  );
-  all("[data-tel]").forEach((a) => {
-    a.href = telHref;
-  });
+  all("[data-tel]").forEach((a) => (a.href = telHref(D.contact.mainPhone)));
 }
 
-/* Language switcher -------------------------------------------------------- */
-const nodes = all("[data-en]");
-nodes.forEach((node) => {
-  if (!node.dataset.ar) {
-    node.dataset.ar = node.textContent;
-  }
-});
-
-// Arabic is the default language until a saved preference says otherwise.
-let lang = SITE_DATA.defaultLang || "ar";
-
-// Change page text, reading direction, button label, metadata, links, and saved choice.
 function setLang(l) {
   lang = l === "en" ? "en" : "ar";
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  const root = document.documentElement;
+  root.lang = lang;
+  root.dir = lang === "ar" ? "rtl" : "ltr";
 
-  nodes.forEach((node) => {
-    if (node.dataset[lang] !== undefined) {
-      node.textContent = node.dataset[lang];
-    }
+  all("[data-ar]").forEach((n) => (n.textContent = n.dataset[lang] ?? n.dataset.ar));
+  all("iframe[data-title-ar]").forEach((f) => (f.title = f.dataset[lang === "ar" ? "titleAr" : "titleEn"]));
+
+  $("#lang").textContent = lang === "ar" ? D.header.langButton.switchToEn : D.header.langButton.switchToAr;
+  $("#menu").setAttribute("aria-label", D.header.menuAriaLabel[lang]);
+  $(".hero .arch img").alt = D.hero.imageAlt[lang];
+
+  document.title = D.meta.title[lang];
+  $('meta[name="description"]')?.setAttribute("content", D.meta.description[lang]);
+
+  all(".social-link").forEach((a) => {
+    const item = D.footer.socialLinks.find((i) => i.id === a.dataset.socialId);
+    if (!item) return;
+    const label = item.label[lang];
+    a.setAttribute("aria-label", label);
+    a.title = label;
+    const href = socialHref(item);
+    if (href) a.href = href;
   });
 
-  const langBtn = $("#lang");
-  if (langBtn) {
-    langBtn.textContent =
-      lang === "ar"
-        ? SITE_DATA.header.langButton.switchToEn
-        : SITE_DATA.header.langButton.switchToAr;
-  }
-
-  const menuBtn = $("#menu");
-  if (menuBtn) {
-    menuBtn.setAttribute("aria-label", SITE_DATA.header.menuAriaLabel[lang]);
-  }
-
-  const heroImg = $(".hero .arch img");
-  if (heroImg) {
-    heroImg.alt = SITE_DATA.hero.imageAlt[lang];
-  }
-
-  document.title = SITE_DATA.meta.title[lang];
-  const metaDesc = $('meta[name="description"]');
-  if (metaDesc) {
-    metaDesc.setAttribute("content", SITE_DATA.meta.description[lang]);
-  }
-
-  all(".social-link").forEach((link) => {
-    const label = lang === "ar" ? link.dataset.labelAr : link.dataset.labelEn;
-    if (label) {
-      link.setAttribute("aria-label", label);
-      link.setAttribute("title", label);
-    }
-    const socialItem = (SITE_DATA.footer.socialLinks || []).find(
-      (item) => item.id === link.dataset.socialId,
-    );
-    if (socialItem) {
-      const updatedHref = formatSocialUrl(socialItem, lang);
-      if (updatedHref) link.href = updatedHref;
-    }
-  });
-
-  updateContactLinks(lang);
-
-  // localStorage can be unavailable in privacy-restricted browsers, so fail safely.
+  updateContactLinks();
   try {
-    localStorage.setItem(SITE_DATA.storageKey, lang);
+    localStorage.setItem(STORAGE_KEY, lang);
   } catch (e) {}
 }
 
-// Toggle between Arabic and English when the header button is clicked.
-$("#lang")?.addEventListener("click", () =>
-  setLang(lang === "ar" ? "en" : "ar"),
-);
+/* Start -------------------------------------------------------------------- */
+{
+  renderSite();
+  setLang(lang);
 
-// Restore saved language preference (defaulting to Arabic if none or invalid).
-let savedLang = SITE_DATA.defaultLang || "ar";
-try {
-  const stored = localStorage.getItem(SITE_DATA.storageKey);
-  if (stored === "ar" || stored === "en") {
-    savedLang = stored;
-  }
-} catch (e) {}
-setLang(savedLang);
-
-/* Mobile navigation -------------------------------------------------------- */
-const nav = $("#nav");
-$("#menu")?.addEventListener("click", () => nav?.classList.toggle("open"));
-
-nav?.addEventListener("click", (e) => {
-  if (e.target.tagName === "A") nav.classList.remove("open");
-});
-
-/* Booking form ------------------------------------------------------------- */
-$("#form")?.addEventListener("submit", (e) => {
-  e.preventDefault();
-
-  const sel = $("#c");
-  const clinic =
-    lang === "ar" ? sel.value : sel.selectedOptions[0].dataset.en;
-  const name = $("#n").value.trim();
-  const phone = $("#p").value.trim();
-  const note = $("#m").value.trim();
-
-  const messages = SITE_DATA.contact.whatsappMessages;
-  const noteLine = note ? messages.notePrefix[lang] + note : "";
-  const msg = formatTemplate(messages.bookingForm[lang], {
-    name,
-    phone,
-    clinic,
-    noteLine,
+  $("#social").addEventListener("click", (e) => {
+    if (!e.target.closest('[data-social-id="email"]')) return;
+    e.preventDefault();
+    openEmailDialog();
   });
 
-  window.open(wa(msg), "_blank", "noopener");
-});
+  $("#lang").addEventListener("click", () => setLang(lang === "ar" ? "en" : "ar"));
 
-/* Clinic tabs -------------------------------------------------------------- */
-const tabs = all(".tab");
-function activateTab(tab) {
-  tabs.forEach((x) => {
-    const selected = x === tab;
-    x.setAttribute("aria-selected", String(selected));
-    const panel = $("#" + x.getAttribute("aria-controls"));
-    if (panel) panel.hidden = !selected;
+  // Mobile menu
+  const nav = $("#nav");
+  const menu = $("#menu");
+  const setMenu = (open) => {
+    nav.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", String(open));
+  };
+  menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  nav.addEventListener("click", (e) => {
+    if (e.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("header")) setMenu(false);
+  });
+
+  // Booking form -> WhatsApp message in the active language
+  $("#form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const clinic = D.clinics.items.find((c) => c.id === $("#c").value);
+    const note = $("#m").value.trim();
+    const msgs = D.contact.whatsappMessages;
+    const text = fill(msgs.bookingForm[lang], {
+      name: $("#n").value.trim(),
+      phone: $("#p").value.trim(),
+      clinic: clinic ? clinic.tabName[lang] : "",
+      noteLine: note ? msgs.notePrefix[lang] + note : "",
+    });
+    openWhatsApp(wa(text));
   });
 }
-
-tabs.forEach((t, index) => {
-  t.addEventListener("click", () => activateTab(t));
-  t.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    const step =
-      (e.key === "ArrowRight" ? 1 : -1) * (lang === "ar" ? -1 : 1);
-    const next = tabs[(index + step + tabs.length) % tabs.length];
-    next.focus();
-    activateTab(next);
-  });
-});

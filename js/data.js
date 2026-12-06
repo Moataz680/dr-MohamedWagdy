@@ -97,8 +97,18 @@ const WHATSAPP_MESSAGES = {
 };
 
 /* ---------------------------------------------------------------------------
-   2C. SOCIAL MEDIA LINKS (Leave url as "" to hide any platform)
-   For Gmail, you can write either "name@gmail.com" or "mailto:name@gmail.com"
+   2C. EMAIL MESSAGE (opens the visitor's own mail app with this subject)
+   --------------------------------------------------------------------------- */
+const EMAIL_MESSAGES = {
+  subject: {
+    ar: `استفسار / حجز موعد - ${DOCTOR.name.ar}`,
+    en: `Inquiry / Appointment - ${DOCTOR.name.en}`,
+  },
+};
+
+/* ---------------------------------------------------------------------------
+   2D. SOCIAL MEDIA LINKS (Leave url as "" to hide any platform)
+   For email just write "name@gmail.com" (it opens the phone's mail app).
    --------------------------------------------------------------------------- */
 const SOCIAL_LINKS = [
   {
@@ -215,6 +225,8 @@ const SERVICES = [
 /* ---------------------------------------------------------------------------
    5. CLINICS (Locations, Hours, Phones, Maps)
    Leave clinic phone as "" to automatically use CONTACT.mainPhone
+   mapQuery = address text for Google Maps (add directionsUrl / mapEmbedUrl
+   only if you want to override the automatic links)
    --------------------------------------------------------------------------- */
 const CLINICS = [
   {
@@ -231,10 +243,7 @@ const CLINICS = [
       en: "Sat, Mon, Wed · 5–10 PM",
     },
     phone: "01096480315", // Empty = automatically uses CONTACT.mainPhone
-    directionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Gamet+El+Dowal+El+Arabia+Mohandseen+Giza",
-    mapEmbedUrl:
-      "https://maps.google.com/maps?q=Gamet+El+Dowal+El+Arabia+Mohandseen+Giza&output=embed",
+    mapQuery: "Gamet El Dowal El Arabia Mohandseen Giza", // Google Maps searches for this text (directions + embedded map)
   },
   {
     id: "nasrcity",
@@ -250,10 +259,7 @@ const CLINICS = [
       en: "Sun, Tue · 4–9 PM",
     },
     phone: "01096480315",
-    directionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Abbas+El+Akkad+Nasr+City+Cairo",
-    mapEmbedUrl:
-      "https://maps.google.com/maps?q=Abbas+El+Akkad+Nasr+City+Cairo&output=embed",
+    mapQuery: "Abbas El Akkad Nasr City Cairo", // Google Maps searches for this text (directions + embedded map)
   },
   {
     id: "newcairo",
@@ -269,10 +275,7 @@ const CLINICS = [
       en: "Thu, Fri · 2–8 PM",
     },
     phone: "01096480315",
-    directionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=North+90th+Street+Fifth+Settlement+New+Cairo",
-    mapEmbedUrl:
-      "https://maps.google.com/maps?q=North+90th+Street+Fifth+Settlement+New+Cairo&output=embed",
+    mapQuery: "North 90th Street Fifth Settlement New Cairo", // Google Maps searches for this text (directions + embedded map)
   },
 ];
 
@@ -327,13 +330,13 @@ const FAQ = [
    --------------------------------------------------------------------------- */
 const SITE_DATA = {
   defaultLang: "ar", // "ar" for Arabic (default), "en" for English
-  storageKey: "lang", // localStorage key for saving visitor's language
 
   contact: {
     mainPhone: CONTACT.mainPhone,
     whatsappNumber: CONTACT.whatsappNumber || CONTACT.mainPhone,
     countryCode: CONTACT.countryCode,
     whatsappMessages: WHATSAPP_MESSAGES,
+    emailSubject: EMAIL_MESSAGES.subject,
   },
 
   meta: {
@@ -448,6 +451,16 @@ const SITE_DATA = {
       ar: `© ${DOCTOR.copyrightYear.ar} ${DOCTOR.name.ar}. جميع الحقوق محفوظة.`,
       en: `© ${DOCTOR.copyrightYear.en} ${DOCTOR.name.en}. All rights reserved.`,
     },
+  },
+
+  // Small window shown when a visitor taps the Email button
+  emailDialog: {
+    title: { ar: "تواصل عبر الإيميل", en: "Contact by email" },
+    openApp: { ar: "فتح تطبيق البريد", en: "Open mail app" },
+    openGmail: { ar: "فتح Gmail", en: "Open Gmail" },
+    copy: { ar: "نسخ العنوان", en: "Copy address" },
+    copied: { ar: "تم النسخ ✓", en: "Copied ✓" },
+    close: { ar: "إغلاق", en: "Close" },
   },
 
   dock: {
