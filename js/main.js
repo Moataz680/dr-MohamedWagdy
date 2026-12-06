@@ -12,6 +12,48 @@
 const $ = (s, r = document) => r.querySelector(s);
 const all = (s, r = document) => Array.from(r.querySelectorAll(s));
 
+const SOCIAL_ICONS = {
+  facebook:
+    "M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z",
+  instagram:
+    "M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z",
+  tiktok:
+    "M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z",
+  gmail:
+    "M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z",
+};
+
+function createSocialIcon(id) {
+  const pathData = SOCIAL_ICONS[id];
+  if (!pathData) return null;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", pathData);
+  svg.append(path);
+  return svg;
+}
+
+function formatSocialUrl(item, activeLang = "ar") {
+  const raw = String(item.url || "").trim();
+  if (!raw) return "";
+  const isEmail =
+    item.id === "gmail" ||
+    raw.toLowerCase().startsWith("mailto:") ||
+    (raw.includes("@") && !raw.startsWith("http"));
+  if (isEmail) {
+    const email = raw.replace(/^mailto:/i, "").split("?")[0];
+    if (!email) return "";
+    const subject =
+      activeLang === "ar"
+        ? `استفسار / حجز موعد - ${SITE_DATA.hero.name.ar}`
+        : `Inquiry / Appointment - ${SITE_DATA.hero.name.en}`;
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(subject)}`;
+  }
+  return raw;
+}
+
 // Create an element with optional attributes and text.
 function el(tag, attrs = {}, text = "") {
   const node = document.createElement(tag);
@@ -210,9 +252,7 @@ function renderSite() {
   const stepsList = $("#booking ol");
   if (stepsList) {
     stepsList.replaceChildren(
-      ...SITE_DATA.booking.steps.map((step) =>
-        setBilingual(el("li", { style: "font-size: x-large" }), step),
-      ),
+      ...SITE_DATA.booking.steps.map((step) => setBilingual(el("li"), step)),
     );
   }
 
@@ -253,7 +293,41 @@ function renderSite() {
   }
 
   // Footer & mobile dock
-  setBilingual($("footer p"), SITE_DATA.footer.copyright);
+  setBilingual($("footer .social-title"), SITE_DATA.footer.socialLabel);
+  setBilingual($("footer .social-sub"), SITE_DATA.footer.socialSubtitle);
+  const socialContainer = $("#social");
+  const socialWrap = $(".social-wrap");
+  if (socialContainer) {
+    const activeLinks = (SITE_DATA.footer.socialLinks || [])
+      .map((item) => ({ item, href: formatSocialUrl(item) }))
+      .filter(({ href }) => Boolean(href));
+
+    if (socialWrap) socialWrap.hidden = activeLinks.length === 0;
+
+    socialContainer.replaceChildren(
+      ...activeLinks.map(({ item, href }) => {
+        const isExternal = href.startsWith("http");
+        const link = el("a", {
+          class: "social-link",
+          href,
+          "aria-label": item.label.ar,
+          title: item.label.ar,
+          "data-social-id": item.id,
+          "data-label-ar": item.label.ar,
+          "data-label-en": item.label.en,
+          ...(isExternal ? { target: "_blank", rel: "noopener" } : {}),
+        });
+        const icon = createSocialIcon(item.id);
+        if (icon) link.append(icon);
+        link.append(setBilingual(el("span"), item.label));
+        return link;
+      }),
+    );
+  }
+  setBilingual(
+    $("footer .wrap > p:not(.social-title)"),
+    SITE_DATA.footer.copyright,
+  );
   setBilingual($(".dock [data-tel]"), SITE_DATA.dock.call);
   setBilingual($(".dock [data-wa]"), SITE_DATA.dock.whatsapp);
 }
@@ -363,6 +437,21 @@ function setLang(l) {
   if (metaDesc) {
     metaDesc.setAttribute("content", SITE_DATA.meta.description[lang]);
   }
+
+  all(".social-link").forEach((link) => {
+    const label = lang === "ar" ? link.dataset.labelAr : link.dataset.labelEn;
+    if (label) {
+      link.setAttribute("aria-label", label);
+      link.setAttribute("title", label);
+    }
+    const socialItem = (SITE_DATA.footer.socialLinks || []).find(
+      (item) => item.id === link.dataset.socialId,
+    );
+    if (socialItem) {
+      const updatedHref = formatSocialUrl(socialItem, lang);
+      if (updatedHref) link.href = updatedHref;
+    }
+  });
 
   updateContactLinks(lang);
 

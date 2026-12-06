@@ -416,14 +416,16 @@ nav a:hover {
 }
 
 .bk ol {
-    margin-top: 1.5rem;
+    margin-top: 1.2rem;
     padding-inline-start: 1.3rem;
     display: grid;
-    gap: .8rem
+    gap: .6rem;
+    font-size: .95rem
 }
 
 .bk .sub {
-    color: #c8d4cf
+    color: #c8d4cf;
+    font-size: .98rem
 }
 
 /* Form fields use a vertical grid for readable labels and controls. */
@@ -476,8 +478,66 @@ footer {
     background: #0b221e;
     color: #b9c7c2;
     text-align: center;
-    padding: 2rem 0 6rem;
+    padding: 2.5rem 0;
     font-size: .95em
+}
+
+.social-wrap {
+    margin-bottom: 1.4rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .12)
+}
+
+.social-title {
+    color: #D9BF8F;
+    font-weight: 700;
+    /* margin-bottom: .35rem; */
+    font-size: 1.05em
+}
+
+.social-sub {
+    color: #b9c7c2;
+    font-size: .92em;
+    /* margin-top: 1rem */
+}
+
+.social {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem;
+    margin: 1rem
+    
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding: .5rem .95rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(217, 191, 143, .35);
+    color: #FBFBF9;
+    font-weight: 500;
+    transition: background .2s, border-color .2s, transform .2s
+}
+
+.social-link svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: currentColor
+}
+
+.social-link:hover {
+    background: var(--brass);
+    border-color: var(--brass);
+    color: #fff;
+    transform: translateY(-2px)
 }
 
 .dock {
@@ -552,6 +612,21 @@ footer {
 
     .dock .out {
         color: var(--g)
+    }
+
+    footer {
+        padding: 2rem 0 6rem
+    }
+
+    .social-link {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border-radius: 50%
+    }
+
+    .social-link span {
+        display: none
     }
 }
 

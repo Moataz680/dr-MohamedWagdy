@@ -57,6 +57,9 @@ const CONTACT = {
 
   // Country calling code without + (Egypt = "20")
   countryCode: "20",
+
+  // Clinic email address (used for the Email button)
+  email: "example@gmail.com",
 };
 
 /* ---------------------------------------------------------------------------
@@ -92,6 +95,33 @@ const WHATSAPP_MESSAGES = {
     en: "\n• Note: ",
   },
 };
+
+/* ---------------------------------------------------------------------------
+   2C. SOCIAL MEDIA LINKS (Leave url as "" to hide any platform)
+   For Gmail, you can write either "name@gmail.com" or "mailto:name@gmail.com"
+   --------------------------------------------------------------------------- */
+const SOCIAL_LINKS = [
+  {
+    id: "facebook",
+    label: { ar: "فيسبوك", en: "Facebook" },
+    url: "https://tiktok.com/",
+  },
+  {
+    id: "instagram",
+    label: { ar: "إنستجرام", en: "Instagram" },
+    url: "https://instagram.com/",
+  },
+  {
+    id: "tiktok",
+    label: { ar: "تيك توك", en: "TikTok" },
+    url: "https://tiktok.com/",
+  },
+  {
+    id: "gmail",
+    label: { ar: "جيميل", en: "Gmail" },
+    url: CONTACT.email,
+  },
+];
 
 /* ---------------------------------------------------------------------------
    3. CAREER TIMELINE
@@ -405,6 +435,15 @@ const SITE_DATA = {
   },
 
   footer: {
+    socialLabel: {
+      ar: "ابقَ على تواصل",
+      en: "Stay connected",
+    },
+    socialSubtitle: {
+      ar: "تابعنا للحصول على نصائح صحية وأخبار وتحديثات العيادة.",
+      en: "Follow for health tips, news, and clinic updates.",
+    },
+    socialLinks: SOCIAL_LINKS,
     copyright: {
       ar: `© ${DOCTOR.copyrightYear.ar} ${DOCTOR.name.ar}. جميع الحقوق محفوظة.`,
       en: `© ${DOCTOR.copyrightYear.en} ${DOCTOR.name.en}. All rights reserved.`,
