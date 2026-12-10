@@ -2,8 +2,8 @@
 const SITE_DATA = {
   doctor: {
     name: {
-      ar: "د. خالد المنشاوي",
-      en: "Dr. Khaled El-Menshawy",
+      ar: "د. محمد وجدي",
+      en: "Dr. Mohamed Wagdy",
     },
     title: {
       ar: "استشاري جراحة العظام والمفاصل والعمود الفقري",
@@ -17,7 +17,7 @@ const SITE_DATA = {
     // Longer text shown in the "About the doctor" section
     aboutSummary: {
       ar: "أستاذ جراحة العظام بجامعة القاهرة. يؤمن أن أغلب الحالات تتحسن بدون جراحة لو التشخيص صح، ولا يلجأ للعملية إلا عند الحاجة الفعلية.",
-      en: "Dr. Khaled is a professor of orthopedic surgery at Cairo University. He believes most patients can avoid surgery with the right diagnosis, and operates only when it is truly needed.",
+      en: "Dr. Mohamed is a professor of orthopedic surgery at Cairo University. He believes most patients can avoid surgery with the right diagnosis, and operates only when it is truly needed.",
     },
     photo: "images/doctor_image.jpg", // hero portrait
     logo: "images/logo.svg", // header logo and browser-tab icon
