@@ -4,129 +4,296 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#12332D" />
-    <!-- Title, description and favicon are filled from js/data.js by js/main.js. -->
+
+    <!-- Page title and description are generated from the doctor's profile (js/app.js). -->
     <title>Clinic</title>
     <meta name="description" content="" />
     <link rel="icon" href="images/logo.svg" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Tajawal:wght@400;500;700&display=swap"
     />
-    <link rel="stylesheet" href="css/style.css" />
-    <!-- data.js loads first so the saved language is applied before anything is drawn. -->
-    <script src="js/data.js"></script>
-    <script>
-      (function () {
-        var d = document.documentElement, l = "ar";
-        try {
-          l = SITE_DATA.defaultLang || "ar";
-          var s = localStorage.getItem("lang");
-          if (s === "ar" || s === "en") l = s;
-        } catch (e) {}
-        d.lang = l;
-        d.dir = l === "en" ? "ltr" : "rtl";
-      })();
-    </script>
+
+    <!-- Styles: shared rules first, then one block per section -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/sections.css" />
   </head>
 
   <body>
-    <header>
-      <div class="wrap bar">
-        <a class="brand serif" href="#top"><img alt="" width="34" height="34" /><span data-i18n="header.brandName"></span></a>
-        <nav id="nav"></nav>
-        <button class="lang" id="lang" type="button"></button>
-        <a class="btn" data-wa href="#" data-i18n="header.bookButton"></a>
-        <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">☰</button>
+    <!--
+      HOW THIS FILE WORKS
+
+      All fixed website text is written right here, in two languages:
+        - The ARABIC text is written normally between the tags.
+        - The ENGLISH text goes in the data-en attribute of the same tag.
+          Example: <a data-en="Book now">احجز الآن</a>
+        - To translate an attribute instead of the inner text (aria-label, title, alt),
+          add data-attr="attribute-name" (several names can be separated by spaces).
+
+      Text that belongs to the doctor lives in js/data.js. These tags are filled from it:
+        data-doctor="name"   -> SITE_DATA.doctor.name
+        data-whatsapp        -> link gets the WhatsApp URL
+        data-call            -> link gets the tel: URL
+
+      Lists (career, services, clinics, FAQ, social links) are built by js/app.js
+      from the <template> blocks at the bottom of this file.
+    -->
+
+    <!-- ===================== HEADER ===================== -->
+    <header id="site-header" class="site-header">
+      <div class="container header-bar">
+        <a class="brand" href="#top">
+          <img alt="" width="34" height="34" />
+          <span data-doctor="name"></span>
+        </a>
+
+        <!--
+          Menu links. The href must match the id of a section below.
+          If you delete a section, delete its link here too.
+          (The tags are glued together on purpose: no extra gap appears between the links.)
+        -->
+        <nav id="main-nav" class="main-nav">
+          <a href="#about" data-en="About">عن الدكتور</a
+          ><a href="#services" data-en="Services">الخدمات</a
+          ><a href="#clinics" data-en="Clinics">العيادات</a
+          ><a href="#booking" data-en="Book">الحجز</a
+          ><a href="#faq" data-en="FAQ">أسئلة شائعة</a>
+        </nav>
+
+        <!-- The language button always shows the OTHER language: "EN" on the Arabic page, "عربي" on the English page. -->
+        <button id="lang-toggle" class="header-btn" type="button" data-en="عربي">EN</button>
+        <a class="btn header-book-btn" data-whatsapp href="#" target="_blank" rel="noopener" data-en="Book now">احجز الآن</a>
+        <button
+          id="menu-toggle"
+          class="header-btn menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="القائمة"
+          data-attr="aria-label"
+          data-en="Menu"
+        >☰</button>
       </div>
     </header>
 
     <main id="top">
-      <section class="hero">
-        <div class="wrap">
-          <div class="arch"><img alt="" width="400" height="480" /></div>
-          <div class="txt">
-            <h1 data-i18n="hero.name"></h1>
-            <p class="kick" data-i18n="hero.title"></p>
-            <p data-i18n="hero.bio"></p>
-            <div class="cta">
-              <a class="btn" data-wa href="#" data-i18n="hero.whatsappCta"></a>
-              <a class="btn out" data-tel href="#" data-i18n="hero.callCta"></a>
+      <!-- ===================== HERO ===================== -->
+      <section id="hero" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-photo"><img alt="" data-doctor="name" data-attr="alt" width="400" height="480" /></div>
+          <div class="hero-content">
+            <h1 class="hero-name" data-doctor="name"></h1>
+            <p class="hero-title" data-doctor="title"></p>
+            <p class="hero-bio" data-doctor="heroBio"></p>
+            <div class="button-row">
+              <a class="btn" data-whatsapp href="#" target="_blank" rel="noopener" data-en="Book on WhatsApp">احجز على واتساب</a>
+              <a class="btn btn-outline" data-call href="#" data-en="Call the clinic">اتصل بالعيادة</a>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="about" class="about">
-        <div class="wrap">
+      <!-- ===================== ABOUT ===================== -->
+      <section id="about" class="section about">
+        <div class="container about-grid">
           <div>
-            <h2 data-i18n="about.heading"></h2>
-            <p class="sub" data-i18n="about.summary"></p>
+            <h2 class="section-title" data-en="About the doctor">عن الدكتور</h2>
+            <p class="section-subtitle" data-doctor="aboutSummary"></p>
           </div>
-          <ul class="tl" id="timeline"></ul>
+          <!-- Filled from SITE_DATA.timeline -->
+          <ul id="timeline" class="timeline"></ul>
         </div>
       </section>
 
-      <section id="services" class="sv">
-        <div class="wrap">
-          <h2 data-i18n="services.heading"></h2>
-          <p class="sub" data-i18n="services.subtitle"></p>
-          <div class="rows" id="service-list"></div>
+      <!-- ===================== SERVICES ===================== -->
+      <section id="services" class="section services">
+        <div class="container">
+          <h2 class="section-title" data-en="Services">الخدمات</h2>
+          <p class="section-subtitle" data-en="Everything you may need, in one place.">كل اللي ممكن تحتاجه في مكان واحد.</p>
+          <!-- Filled from SITE_DATA.services -->
+          <div id="service-list" class="service-list"></div>
         </div>
       </section>
 
-      <section id="clinics">
-        <div class="wrap">
-          <h2 data-i18n="clinics.heading"></h2>
-          <p class="sub" data-i18n="clinics.subtitle"></p>
-          <div class="tabs" id="tabs" role="tablist"></div>
-          <div id="panels"></div>
+      <!-- ===================== CLINICS ===================== -->
+      <section id="clinics" class="section clinics">
+        <div class="container">
+          <h2 class="section-title" data-en="Clinics">العيادات</h2>
+          <p class="section-subtitle" data-en="Pick the clinic nearest to you.">اختار أقرب عيادة ليك.</p>
+          <!-- Tabs and panels are filled from SITE_DATA.clinics -->
+          <div id="clinic-tabs" class="clinic-tabs" role="tablist"></div>
+          <div id="clinic-panels"></div>
         </div>
       </section>
 
-      <section id="booking" class="bk">
-        <div class="wrap">
+      <!-- ===================== BOOKING ===================== -->
+      <section id="booking" class="section booking">
+        <div class="container booking-grid">
           <div>
-            <h2 data-i18n="booking.heading"></h2>
-            <p class="sub" data-i18n="booking.subtitle"></p>
-            <ol id="steps"></ol>
+            <h2 class="section-title" data-en="How to book">إزاي تحجز؟</h2>
+            <p class="section-subtitle" data-en="Three simple steps">٣ خطوات بسيطة</p>
+            <ol id="booking-steps" class="booking-steps">
+              <li data-en="Fill in the form.">املأ البيانات في النموذج.</li>
+              <li data-en="Press the button. WhatsApp opens with your message ready.">اضغط الزر وهيفتح واتساب برسالتك جاهزة.</li>
+              <li data-en="We reply with the exact time of your visit.">هنرد عليك بميعاد الكشف المؤكد.</li>
+            </ol>
           </div>
-          <form id="form">
-            <label><span data-i18n="booking.form.nameLabel"></span><input id="n" required autocomplete="name" /></label>
-            <label><span data-i18n="booking.form.phoneLabel"></span><input id="p" type="tel" inputmode="tel" required autocomplete="tel" /></label>
-            <label><span data-i18n="booking.form.clinicLabel"></span><select id="c"></select></label>
-            <label><span data-i18n="booking.form.noteLabel"></span><textarea id="m" rows="3"></textarea></label>
-            <button class="btn" type="submit" data-i18n="booking.form.submitButton"></button>
+          <!-- On submit, js/app.js opens WhatsApp with a ready message. Nothing is stored. -->
+          <form id="booking-form" class="booking-form">
+            <label><span data-en="Your name">الاسم</span><input id="booking-name" required autocomplete="name" /></label>
+            <label><span data-en="Phone number">رقم الموبايل</span><input id="booking-phone" type="tel" inputmode="tel" required autocomplete="tel" /></label>
+            <!-- Options are filled from SITE_DATA.clinics -->
+            <label><span data-en="Clinic">العيادة</span><select id="booking-clinic"></select></label>
+            <label><span data-en="Short note (optional)">ملاحظة (اختياري)</span><textarea id="booking-note" rows="3"></textarea></label>
+            <button class="btn" type="submit" data-en="Send on WhatsApp">أرسل على واتساب</button>
           </form>
         </div>
       </section>
 
-      <section id="faq">
-        <div class="wrap">
-          <h2 data-i18n="faq.heading"></h2>
+      <!-- ===================== FAQ ===================== -->
+      <section id="faq" class="section faq">
+        <div class="container">
+          <h2 class="section-title" data-en="Common questions">أسئلة شائعة</h2>
+          <!-- Filled from SITE_DATA.faq -->
           <div id="faq-list"></div>
         </div>
       </section>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <div class="social-wrap">
-          <p class="social-title" data-i18n="footer.socialLabel"></p>
-          <div class="social" id="social"></div>
-          <p class="social-sub" data-i18n="footer.socialSubtitle"></p>
+    <!-- ===================== FOOTER ===================== -->
+    <footer id="site-footer" class="site-footer">
+      <div class="container">
+        <div id="social-block" class="social-block">
+          <p class="social-title" data-en="Stay connected">ابق على تواصل</p>
+          <!-- Filled from SITE_DATA.social and SITE_DATA.contact.email -->
+          <div id="social-links" class="social-links"></div>
+          <p class="social-subtitle" data-en="Follow for health tips, news, and clinic updates.">تابعنا للحصول على نصائح صحية وأخبار وتحديثات العيادة.</p>
         </div>
-        <p data-i18n="footer.copyright"></p>
+        <p id="footer-copyright">© <span data-en="2026">٢٠٢٦</span> <span data-doctor="name"></span><span data-en=". All rights reserved.">. جميع الحقوق محفوظة.</span></p>
       </div>
     </footer>
 
-    <!-- Mobile-only fixed contact bar (CSS shows it below 860px). -->
-    <div class="dock">
-      <a class="btn out" data-tel href="#" data-i18n="dock.call"></a>
-      <a class="btn" data-wa href="#" data-i18n="dock.whatsapp"></a>
+    <!-- ===================== MOBILE CONTACT BAR ===================== -->
+    <!-- Fixed Call / WhatsApp bar. It is only visible on phones (see css/sections.css). -->
+    <div class="mobile-dock">
+      <a class="btn btn-outline btn-on-light" data-call href="#" data-en="Call">اتصل</a>
+      <a class="btn" data-whatsapp href="#" target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a>
     </div>
 
-    <script src="js/main.js"></script>
+    <!-- ===================== EMAIL WINDOW ===================== -->
+    <!-- Opens when a visitor taps the footer email button. Links and address are filled by js/app.js. -->
+    <dialog class="mail-dialog">
+      <h3 data-en="Contact by email">تواصل عبر الإيميل</h3>
+      <p class="mail-address" dir="ltr"></p>
+      <a class="btn" data-mail-app href="#" data-en="Open mail app">فتح تطبيق البريد</a>
+      <a class="btn" data-mail-gmail href="#" target="_blank" rel="noopener" data-en="Open Gmail">فتح Gmail</a>
+      <button
+        class="btn btn-outline btn-on-light"
+        type="button"
+        data-copy-email
+        data-copied-ar="تم النسخ ✓"
+        data-copied-en="Copied ✓"
+        data-en="Copy address"
+      >نسخ العنوان</button>
+      <button class="btn btn-outline btn-on-light" type="button" data-close-email data-en="Close">إغلاق</button>
+    </dialog>
+
+    <!--
+      ===================== TEMPLATES =====================
+      Blueprints that js/app.js copies once for every item in js/data.js.
+      They are never shown themselves. Change the markup here to change how a list item looks.
+        data-clinic="field"  -> filled from that field of the clinic in js/data.js
+    -->
+
+    <!-- One career entry (SITE_DATA.timeline) -->
+    <template id="timeline-template">
+      <li><b class="timeline-year"></b><span></span></li>
+    </template>
+
+    <!-- One service (SITE_DATA.services) -->
+    <template id="service-template">
+      <div class="service-row">
+        <h3></h3>
+        <p></p>
+      </div>
+    </template>
+
+    <!-- One FAQ item (SITE_DATA.faq) -->
+    <template id="faq-template">
+      <details class="faq-item">
+        <summary></summary>
+        <p></p>
+      </details>
+    </template>
+
+    <!-- One clinic tab (SITE_DATA.clinics) -->
+    <template id="clinic-tab-template">
+      <button class="clinic-tab" type="button" role="tab"></button>
+    </template>
+
+    <!-- One clinic panel: photo, details, buttons and map (SITE_DATA.clinics) -->
+    <template id="clinic-panel-template">
+      <div class="clinic-panel" role="tabpanel">
+        <div class="clinic-info">
+          <img class="clinic-photo" alt="" loading="lazy" width="640" height="320" />
+          <h3 data-clinic="clinicName"></h3>
+          <dl class="clinic-details">
+            <div><dt data-en="Address">العنوان</dt><dd data-clinic="address"></dd></div>
+            <div><dt data-en="Days and hours">المواعيد</dt><dd data-clinic="hours"></dd></div>
+            <div><dt data-en="Phone">التليفون</dt><dd dir="ltr"><a data-clinic-call href="#"></a></dd></div>
+          </dl>
+          <div class="button-row">
+            <a class="btn" data-clinic-whatsapp href="#" target="_blank" rel="noopener" data-en="Book here">احجز هنا</a>
+            <a class="btn btn-outline btn-on-light" data-clinic-directions href="#" target="_blank" rel="noopener" data-en="Directions">الاتجاهات</a>
+          </div>
+        </div>
+        <iframe class="clinic-map" data-clinic="clinicName" data-attr="title" loading="lazy"></iframe>
+      </div>
+    </template>
+
+    <!--
+      Footer social links (SITE_DATA.social).
+      There is one template per platform: social-template-<id>.
+      To support a new platform, copy one of these and change the id, label and icon.
+    -->
+    <template id="social-template-facebook">
+      <a class="social-link" data-social-id="facebook" href="#" target="_blank" rel="noopener"
+        aria-label="فيسبوك" title="فيسبوك" data-attr="aria-label title" data-en="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"></path></svg><span data-en="Facebook">فيسبوك</span>
+      </a>
+    </template>
+
+    <template id="social-template-instagram">
+      <a class="social-link" data-social-id="instagram" href="#" target="_blank" rel="noopener"
+        aria-label="إنستجرام" title="إنستجرام" data-attr="aria-label title" data-en="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path></svg><span data-en="Instagram">إنستجرام</span>
+      </a>
+    </template>
+
+    <template id="social-template-tiktok">
+      <a class="social-link" data-social-id="tiktok" href="#" target="_blank" rel="noopener"
+        aria-label="تيك توك" title="تيك توك" data-attr="aria-label title" data-en="TikTok">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"></path></svg><span data-en="TikTok">تيك توك</span>
+      </a>
+    </template>
+
+    <!-- Email button: added automatically when SITE_DATA.contact.email is not empty. It opens the email window above. -->
+    <template id="social-template-email">
+      <a class="social-link" data-social-id="email" href="#"
+        aria-label="إيميل" title="إيميل" data-attr="aria-label title" data-en="Email">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"></path></svg><span data-en="Email">إيميل</span>
+      </a>
+    </template>
+
+    <!--
+      SCRIPTS (loaded at the end so the page above exists first).
+      Doctor data must load before the page script.
+    -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>

@@ -1,0 +1,591 @@
+/* =============================================================================
+   sections.css — one block per page section, in page order
+   =============================================================================
+   Blocks:  HEADER · HERO · ABOUT · SERVICES · CLINICS · BOOKING · FAQ · FOOTER
+            · MOBILE DOCK · EMAIL DIALOG
+
+   Each block holds the section's desktop rules first, then its phone rules
+   (inside @media (max-width: 860px)). That way a whole block can be cut out and
+   moved to its own file without leaving anything behind.
+
+   Shared rules (colors, fonts, buttons, .container, .section) are in base.css.
+   Every class here starts with its section name, so one section never styles
+   another by accident.
+   ============================================================================= */
+
+
+/* =============================================================================
+   HEADER
+   ============================================================================= */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.header-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: var(--header-height);
+}
+
+/* margin-inline-end:auto pushes everything else to the far side, in both directions. */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-family: var(--font-heading);
+    line-height: 1.25;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-inline-end: auto;
+}
+@media (max-width: 409px) {
+    .brand {
+        font-size: .9rem;
+        gap: .1rem;
+    }
+}
+.brand img {
+    width: 34px;
+    height: 34px;
+}
+
+.main-nav {
+    display: flex;
+    gap: 1.4rem;
+}
+
+.main-nav a {
+    opacity: .8;
+}
+
+.main-nav a:hover {
+    opacity: 1;
+    color: var(--color-brass-light);
+}
+
+/* Language button and ☰ button share one compact outlined look. */
+.header-btn {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, .35);
+    color: #fff;
+    border-radius: 6px;
+    padding: .25rem .8rem;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+.btn.header-book-btn {
+    padding: .45rem 1.1rem;
+}
+
+/* Phones: the nav becomes a drop-down opened by the ☰ button. */
+@media (max-width: 860px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .btn.header-book-btn {
+        display: none;
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        inset-inline: 0;
+        top: var(--header-height);
+        background: var(--color-primary);
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .main-nav.is-open {
+        display: flex;
+    }
+}
+
+
+/* =============================================================================
+   HERO — dark banner: portrait + name, title, bio, buttons
+   ============================================================================= */
+.hero {
+    background: var(--color-primary);
+    color: #fff;
+    padding-block: clamp(.8rem, 2.5vw, 2rem);
+    overflow: hidden;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: end;
+}
+
+/* Rounded portrait frame */
+.hero-photo {
+    border-radius: 40px;
+    overflow: hidden;
+    background: var(--color-sage);
+    max-width: 400px;
+    width: 100%;
+    margin-inline: auto;
+    aspect-ratio: 5 / 6;
+}
+
+.hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-content {
+    padding: clamp(2rem, 5vw, 4rem) 0;
+}
+
+.hero-name {
+    font-size: clamp(1.8rem, 3.7vw, 2.5rem);
+    margin-bottom: 1rem;
+}
+
+/* Job title (gold) and bio share the same width, fade and spacing. */
+.hero-title,
+.hero-bio {
+    opacity: .85;
+    max-width: 48ch;
+    margin-bottom: 1.6rem;
+}
+
+.hero-title {
+    color: var(--color-brass-light);
+    font-weight: 700;
+}
+
+@media (max-width: 860px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-photo {
+        max-width: 300px;
+    }
+
+    .hero-content {
+        padding-bottom: 1rem;
+    }
+}
+
+
+/* =============================================================================
+   ABOUT — summary + career timeline
+   ============================================================================= */
+.about-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 3rem;
+}
+
+/* Vertical line with a gold dot per entry. Logical properties (inline-start)
+   make it work in both Arabic (right) and English (left). */
+.timeline {
+    list-style: none;
+    border-inline-start: 2px solid var(--color-line);
+    padding-inline-start: 1.6rem;
+    display: grid;
+    gap: 1.6rem;
+}
+
+.timeline li {
+    position: relative;
+}
+
+.timeline li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(-1.6rem - 7px);
+    top: .55em;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-brass);
+    border: 2px solid var(--color-bg);
+}
+
+.timeline-year {
+    display: block;
+    color: var(--color-brass-dark);
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+}
+
+@media (max-width: 860px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =============================================================================
+   SERVICES — rows on a light green background
+   ============================================================================= */
+.services {
+    background: var(--color-sage);
+}
+
+.service-list {
+    margin-top: 2rem;
+    border-top: 1px solid var(--color-line-strong);
+}
+
+.service-row {
+    display: grid;
+    grid-template-columns: minmax(150px, .8fr) 2fr;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--color-line-strong);
+    align-items: baseline;
+}
+
+.service-row h3 {
+    font-size: 1.25rem;
+    color: var(--color-primary);
+}
+
+.service-row p {
+    color: var(--color-muted);
+}
+
+@media (max-width: 860px) {
+    .service-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+
+/* =============================================================================
+   CLINICS — tabs + one panel per clinic (info column and map)
+   ============================================================================= */
+.clinic-tabs {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin: 1.8rem 0 1.2rem;
+}
+
+.clinic-tab {
+    padding: .6rem 1.3rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--color-primary);
+}
+
+.clinic-tab[aria-selected="true"] {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+}
+
+.clinic-panel {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 1.5rem;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Needed because .clinic-panel sets display:grid, which would beat the
+   browser's own rule for the HTML "hidden" attribute. */
+.clinic-panel[hidden] {
+    display: none;
+}
+
+.clinic-info {
+    padding: 1.6rem;
+    display: grid;
+    gap: .8rem;
+    align-content: start;
+}
+
+.clinic-photo {
+    border-radius: 8px;
+    width: 100%;
+}
+
+.clinic-details {
+    display: grid;
+    gap: .7rem;
+}
+
+.clinic-details dt {
+    font-weight: 700;
+    color: var(--color-brass-dark);
+    font-size: .9em;
+}
+
+.clinic-map {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    border: 0;
+    background: var(--color-sage);
+}
+
+@media (max-width: 860px) {
+    .clinic-panel {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =============================================================================
+   BOOKING — dark section: steps on one side, white form card on the other
+   ============================================================================= */
+.booking {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.booking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.booking .section-subtitle {
+    color: var(--color-on-dark-muted);
+    font-size: .98rem;
+}
+
+.booking-steps {
+    margin-top: 1.2rem;
+    padding-inline-start: 1.3rem;
+    display: grid;
+    gap: .6rem;
+    font-size: .95rem;
+}
+
+.booking-form {
+    display: grid;
+    gap: 1rem;
+    background: #fff;
+    color: var(--color-text);
+    padding: 1.6rem;
+    border-radius: 10px;
+}
+
+.booking-form label {
+    font-weight: 700;
+    display: grid;
+    gap: .3rem;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    font: inherit;
+    padding: .75rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    width: 100%;
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+
+@media (max-width: 860px) {
+    .booking-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =============================================================================
+   FAQ — native expandable <details> items
+   ============================================================================= */
+.faq-item {
+    border-bottom: 1px solid var(--color-line);
+    padding: 1rem 0;
+}
+
+.faq-item summary {
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.faq-item p {
+    color: var(--color-muted);
+    margin-top: .5rem;
+}
+
+
+/* =============================================================================
+   FOOTER — social buttons + copyright
+   ============================================================================= */
+.site-footer {
+    background: var(--color-footer-bg);
+    color: var(--color-footer-text);
+    text-align: center;
+    padding: 2.5rem 0;
+    font-size: .95em;
+}
+
+.social-block {
+    margin-bottom: 1.4rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+.social-title {
+    color: var(--color-brass-light);
+    font-weight: 700;
+    font-size: 1.05em;
+}
+
+.social-subtitle {
+    color: var(--color-footer-text);
+    font-size: .92em;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem;
+    margin: 1rem;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding: .5rem .95rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(217, 191, 143, .35);
+    color: var(--color-bg);
+    font-weight: 500;
+    transition: background .2s, border-color .2s, transform .2s;
+}
+
+.social-link svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: currentColor;
+}
+
+.social-link:hover {
+    background: var(--color-brass);
+    border-color: var(--color-brass);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Phones: round icon-only buttons, and extra bottom space for the mobile dock. */
+@media (max-width: 860px) {
+    .site-footer {
+        padding: 2rem 0 6rem;
+    }
+
+    .social-link {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    .social-link span {
+        display: none;
+    }
+}
+
+
+/* =============================================================================
+   MOBILE DOCK — fixed Call / WhatsApp bar (phones only)
+   ============================================================================= */
+.mobile-dock {
+    display: none;
+}
+
+@media (max-width: 860px) {
+    .mobile-dock {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .6rem;
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 60;
+        padding: .6rem .6rem calc(.6rem + env(safe-area-inset-bottom, 0px));
+        background: var(--color-bg);
+        border-top: 1px solid var(--color-line);
+    }
+
+    .mobile-dock .btn {
+        padding: .7rem;
+    }
+}
+
+
+/* =============================================================================
+   EMAIL DIALOG — small window opened by the footer email button
+   (the element is created by the FOOTER block in js/sections.js)
+   ============================================================================= */
+.mail-dialog {
+    border: 0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    width: min(340px, calc(100% - 2rem));
+    background: #fff;
+    color: var(--color-text);
+    margin: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .3);
+}
+
+.mail-dialog[open] {
+    display: grid;
+    gap: .75rem;
+    text-align: center;
+}
+
+.mail-dialog::backdrop {
+    background: rgba(0, 0, 0, .55);
+}
+
+.mail-dialog h3 {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+.mail-dialog .btn {
+    width: 100%;
+}
+
+.mail-dialog .btn.btn-outline:hover {
+    background: var(--color-sage);
+}
+
+.mail-address {
+    font-weight: 700;
+    word-break: break-all;
+    user-select: all;
+    margin: 0;
+}

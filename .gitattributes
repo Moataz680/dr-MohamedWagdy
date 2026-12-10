@@ -1,1 +1,12 @@
-* text=auto
+# Always store and check out text files with LF line endings (even on Windows).
+# This removes the "LF will be replaced by CRLF" warning.
+* text=auto eol=lf
+
+# Binary files: never touch them.
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.gif  binary
+*.webp binary
+*.ico  binary
+*.woff2 binary

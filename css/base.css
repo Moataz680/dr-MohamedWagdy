@@ -1,0 +1,183 @@
+/* =============================================================================
+   base.css — rules shared by the whole site
+   =============================================================================
+   Contents
+     1. Design tokens (colors, fonts, sizes) — change the look here
+     2. Reset
+     3. Base elements (page, headings, images, links, focus)
+     4. Layout helpers (.container, .section, .section-title, .section-subtitle)
+     5. Buttons (.btn and its variants)
+     6. Reduced motion
+
+   Section-specific rules live in sections.css.
+   ============================================================================= */
+
+/* ---------------------------------------------------------------------------
+   1. DESIGN TOKENS
+   Change a value here and it changes everywhere it is used.
+   --------------------------------------------------------------------------- */
+:root {
+    /* Brand colors */
+    --color-primary: #12332D;        /* dark green: header, hero, booking */
+    --color-brass: #B08D57;          /* gold: buttons, accents */
+    --color-brass-dark: #8a6a3a;     /* button hover, small labels */
+    --color-brass-light: #D9BF8F;    /* gold text on dark backgrounds */
+
+    /* Surfaces and lines */
+    --color-bg: #FBFBF9;             /* page background */
+    --color-sage: #E6ECE8;           /* light green background */
+    --color-line: #dde4df;           /* thin borders */
+    --color-line-strong: #c9d3cd;    /* borders on the sage background */
+
+    /* Text */
+    --color-text: #1b2422;
+    --color-muted: #5f6d68;
+    --color-on-dark-muted: #c8d4cf;  /* secondary text on the dark green */
+
+    /* Footer */
+    --color-footer-bg: #0b221e;
+    --color-footer-text: #b9c7c2;
+
+    /* Fonts */
+    --font-body: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    --font-heading: 'El Messiri', 'Tajawal', Georgia, serif;
+
+    /* Sizes */
+    --header-height: 66px;
+    --scroll-offset: 72px;           /* keeps anchor targets below the sticky header */
+}
+
+/* ---------------------------------------------------------------------------
+   2. RESET
+   Predictable sizing and no default browser spacing.
+   --------------------------------------------------------------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   3. BASE ELEMENTS
+   --------------------------------------------------------------------------- */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--scroll-offset);
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.85;
+    font-size: clamp(16px, 1vw + 12px, 18px);
+}
+
+/* Headings use the decorative Arabic-friendly font. */
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    line-height: 1.25;
+}
+
+/* Images never overflow their container and have no inline gap. */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Links look like their surroundings until a component styles them. */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Clear outline for keyboard users. */
+:focus-visible {
+    outline: 3px solid var(--color-brass);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   4. LAYOUT HELPERS
+   --------------------------------------------------------------------------- */
+
+/* Centered column that limits the content width. */
+.container {
+    width: min(1100px, 100% - 2rem);
+    margin-inline: auto;
+}
+
+/* Vertical space around each page section. */
+.section {
+    padding: clamp(3rem, 7vw, 6rem) 0;
+}
+
+.section-title {
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    margin-bottom: .6rem;
+}
+
+.section-subtitle {
+    color: var(--color-muted);
+    max-width: 58ch;
+}
+
+/* A row of buttons that wraps when there is not enough width. */
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+}
+
+/* ---------------------------------------------------------------------------
+   5. BUTTONS
+   .btn                      solid gold button (default)
+   .btn.btn-outline          transparent button with a border (uses the text color)
+   .btn.btn-outline.btn-on-light   outline button for LIGHT backgrounds (dark green)
+   --------------------------------------------------------------------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .85rem 1.6rem;
+    border-radius: 6px;
+    background: var(--color-brass);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    border: 2px solid var(--color-brass);
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.btn:hover {
+    background: var(--color-brass-dark);
+    border-color: var(--color-brass-dark);
+}
+
+.btn.btn-outline {
+    background: transparent;
+    color: inherit;
+    border-color: currentColor;
+}
+
+.btn.btn-outline:hover {
+    background: rgba(255, 255, 255, .1);
+}
+
+.btn.btn-outline.btn-on-light {
+    color: var(--color-primary);
+}
+
+/* ---------------------------------------------------------------------------
+   6. REDUCED MOTION
+   Respect visitors who ask their system for less animation.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
