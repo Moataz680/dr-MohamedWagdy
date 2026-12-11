@@ -130,6 +130,11 @@ a {
     flex-wrap: wrap;
     gap: .8rem;
 }
+@media (max-width: 376px) {
+    .button-row a {
+        font-size: 0.9rem;
+    }
+}
 
 /* ---------------------------------------------------------------------------
    5. BUTTONS

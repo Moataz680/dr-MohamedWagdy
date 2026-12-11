@@ -368,7 +368,7 @@
 
 .booking .section-subtitle {
     color: var(--color-on-dark-muted);
-    font-size: .98rem;
+    font-size: 1.5rem;
 }
 
 .booking-steps {
@@ -376,7 +376,7 @@
     padding-inline-start: 1.3rem;
     display: grid;
     gap: .6rem;
-    font-size: .95rem;
+    font-size: 1.5rem;
 }
 
 .booking-form {
@@ -409,6 +409,12 @@
 @media (max-width: 860px) {
     .booking-grid {
         grid-template-columns: 1fr;
+    }
+    .booking .section-subtitle{
+        font-size: 1.1rem;
+    }
+    .booking-steps{
+        font-size: 1.1rem;
     }
 }
 

@@ -6,18 +6,16 @@ const SITE_DATA = {
       en: "Dr. Mohamed Wagdy",
     },
     title: {
-      ar: "استشاري جراحة العظام والمفاصل والعمود الفقري",
-      en: "Consultant Orthopedic Surgeon",
+      ar: "استشاري تصحيح الإبصار وجراحات الشبكية",
+      en: "Consultant in Refractive Surgery & Retinal Surgery",
     },
-    // Short text shown in the hero (top banner)
     heroBio: {
-      ar: "أكثر من ٢٠ سنة في علاج آلام المفاصل والعمود الفقري وإصابات الملاعب. تشخيص واضح، ونصيحة صادقة، وخطة علاج تفهمها.",
-      en: "Over 20 years of treating joint, spine and sports injuries. A clear diagnosis, honest advice, and a plan you understand.",
+      ar: "متخصص في تصحيح الإبصار بالليزك والفيمتوليزك، وعلاج المياه البيضاء بالليزر، وجراحات الشبكية، مع الاهتمام بتقديم رعاية دقيقة تناسب احتياجات كل مريض.",
+    en: "Specializing in LASIK and Femto-LASIK vision correction, laser cataract treatment, and retinal surgery, with a focus on personalized care tailored to each patient's needs.",
     },
-    // Longer text shown in the "About the doctor" section
     aboutSummary: {
-      ar: "أستاذ جراحة العظام بجامعة القاهرة. يؤمن أن أغلب الحالات تتحسن بدون جراحة لو التشخيص صح، ولا يلجأ للعملية إلا عند الحاجة الفعلية.",
-      en: "Dr. Mohamed is a professor of orthopedic surgery at Cairo University. He believes most patients can avoid surgery with the right diagnosis, and operates only when it is truly needed.",
+      ar: "يقدم د. محمد وجدي خدمات متخصصة في تصحيح الإبصار بالليزك والفيمتوليزك، وعلاج المياه البيضاء بالليزر، وجراحات الشبكية، مع الحرص على تقييم كل حالة بعناية واختيار الحلول العلاجية المناسبة لتحقيق أفضل رعاية ممكنة لصحة العين.",
+      en: "Dr. Mohamed Wagdy provides specialized care in LASIK and Femto-LASIK vision correction, laser cataract treatment, and retinal surgery. He emphasizes careful evaluation and individualized treatment approaches to support each patient's eye health and visual needs.",
     },
     photo: "images/doctor_image.jpg", // hero portrait
     logo: "images/logo.svg", // header logo and browser-tab icon
@@ -29,9 +27,9 @@ const SITE_DATA = {
      Write numbers naturally, for example "0100 000 0001".
      --------------------------------------------------------------------------- */
   contact: {
-    phone: "01096480315", // main number (Call buttons + default for clinics)
-    whatsapp: "01096480315", // "" = use the main phone number
-    email: "example@gmail.com", // "" = hide the email button in the footer
+    phone: "010 68286277", // main number (Call buttons + default for clinics)
+    whatsapp: "010 68286277", // "" = use the main phone number
+    email: "dr.mohamed.wagdy1@gmail.com", // "" = hide the email button in the footer
   },
 
   /* ---------------------------------------------------------------------------
@@ -43,106 +41,88 @@ const SITE_DATA = {
   social: [
     {
       id: "facebook",
-      url: "https://www.facebook.com/",
+      url: "https://www.facebook.com/Dr.MohamedWagdyofficial",
     },
     {
       id: "instagram",
-      url: "https://www.instagram.com/",
+      url: "https://www.instagram.com/dr.mohamedwagdyofficial",
     },
     {
       id: "tiktok",
-      url: "https://www.tiktok.com/",
+      url: "https://www.tiktok.com/@dr.mohamedwagdyofficial",
     },
   ],
 
   /* ---------------------------------------------------------------------------
      CAREER TIMELINE
      --------------------------------------------------------------------------- */
-  timeline: [
-    {
-      year: "2003",
-      text: {
-        ar: "تخرج في كلية الطب جامعة القاهرة",
-        en: "Graduated, Cairo University Faculty of Medicine",
-      },
-    },
-    {
-      year: "2008",
-      text: {
-        ar: "دكتوراه جراحة العظام",
-        en: "MD in Orthopedic Surgery",
-      },
-    },
-    {
-      year: "2012",
-      text: {
-        ar: "زمالة تبديل المفاصل في إدنبرة (المملكة المتحدة)",
-        en: "Joint replacement fellowship, Edinburgh (UK)",
-      },
-    },
-    {
-      year: "2016",
-      text: {
-        ar: "أستاذ جراحة العظام بجامعة القاهرة",
-        en: "Professor of Orthopedics, Cairo University",
-      },
-    },
-    {
-      year: "2024",
-      text: {
-        ar: "افتتاح العيادة الثالثة وأكثر من ٣٥٬٠٠٠ مريض",
-        en: "Opened the third clinic, 35,000+ patients treated",
-      },
-    },
-  ],
+  timeline: [],
 
   /* ---------------------------------------------------------------------------
      SERVICES
      --------------------------------------------------------------------------- */
   services: [
-    {
-      title: { ar: "الركبة والحوض", en: "Knee & hip" },
-      description: {
-        ar: "تشخيص وحقن وتبديل المفاصل.",
-        en: "Diagnosis, injections and joint replacement.",
-      },
+  {
+    title: {
+      ar: "تصحيح الإبصار",
+      en: "Vision Correction",
     },
-    {
-      title: { ar: "العمود الفقري", en: "Spine & back pain" },
-      description: {
-        ar: "الانزلاق الغضروفي وآلام الرقبة والظهر.",
-        en: "Disc problems, neck and lower back pain.",
-      },
+    description: {
+      ar: "تصحيح عيوب الإبصار باستخدام الليزك والفيمتوليزك بعد تقييم الحالة.",
+      en: "Vision correction using LASIK and Femto-LASIK following a comprehensive assessment.",
     },
-    {
-      title: { ar: "إصابات الملاعب", en: "Sports injuries" },
-      description: {
-        ar: "قطع الرباط الصليبي والغضروف بالمنظار.",
-        en: "Ligament and meniscus tears, arthroscopy.",
-      },
+  },
+  {
+    title: {
+      ar: "المياه البيضاء",
+      en: "Cataract Surgery",
     },
-    {
-      title: { ar: "الكسور", en: "Fractures" },
-      description: {
-        ar: "علاج سريع ودقيق للكبار والأطفال.",
-        en: "Fast, careful treatment for adults and children.",
-      },
+    description: {
+      ar: "تشخيص وعلاج المياه البيضاء باستخدام التقنيات الجراحية والليزر المناسبة.",
+      en: "Diagnosis and treatment of cataracts using appropriate surgical and laser techniques.",
     },
-    {
-      title: { ar: "الكتف واليد", en: "Shoulder & hand" },
-      description: {
-        ar: "الكتف المتجمد وعصب اليد وغيرها.",
-        en: "Frozen shoulder, carpal tunnel and more.",
-      },
+  },
+  {
+    title: {
+      ar: "جراحات الشبكية",
+      en: "Retinal Surgery",
     },
-    {
-      title: { ar: "استشارة ثانية", en: "Second opinion" },
-      description: {
-        ar: "هات أشعتك واسمع رأي واضح قبل أي قرار.",
-        en: "Bring your scans and get a clear opinion before any decision.",
-      },
+    description: {
+      ar: "تشخيص وعلاج أمراض الشبكية وتقييم الحالات التي تحتاج إلى تدخل جراحي.",
+      en: "Diagnosis and treatment of retinal conditions and assessment of cases requiring surgical intervention.",
     },
-  ],
+  },
+  {
+    title: {
+      ar: "فحص وتقييم الإبصار",
+      en: "Vision Assessment",
+    },
+    description: {
+      ar: "تقييم صحة العين وقياس عيوب الإبصار لتحديد الخيارات العلاجية المناسبة.",
+      en: "Eye health and vision assessment to determine suitable treatment options.",
+    },
+  },
+  {
+    title: {
+      ar: "استشارات العيون",
+      en: "Eye Care Consultation",
+    },
+    description: {
+      ar: "استشارات متخصصة لفهم مشكلات العين ومناقشة طرق العلاج المناسبة لكل حالة.",
+      en: "Specialized consultations to evaluate eye conditions and discuss appropriate treatment options.",
+    },
+  },
+  {
+    title: {
+      ar: "رأي طبي آخر",
+      en: "Second Opinion",
+    },
+    description: {
+      ar: "مراجعة التشخيص والفحوصات ومناقشة الخيارات العلاجية قبل اتخاذ القرار.",
+      en: "Review of diagnoses and medical tests to discuss treatment options before making a decision.",
+    },
+  },
+],
 
   /* ---------------------------------------------------------------------------
      CLINICS
@@ -156,101 +136,66 @@ const SITE_DATA = {
      --------------------------------------------------------------------------- */
   clinics: [
     {
-      id: "mohandseen",
-      tabName: { ar: "المهندسين", en: "Mohandseen" },
-      clinicName: { ar: "عيادة المهندسين", en: "Mohandseen Clinic" },
+      id: "obour",
+      tabName: { ar: "العبور", en: "Obour" },
+      clinicName: { ar: "عيادة العبور", en: "Obour Clinic" },
       image: "images/clinic-mohandseen.svg",
-      address: {
-        ar: "١٢ شارع جامعة الدول العربية، المهندسين، الجيزة",
-        en: "12 Gamet El-Dowal El-Arabia St., Mohandseen, Giza",
+address: {
+  ar: "ميديكال ديستينيشن، محور العبور الرئيسي، العبور، القليوبية",
+  en: "Medical Destination, Main Obour Axis, Obour, Qalyubia, Egypt",
+},      hours: {
+        ar: "الاثنين 4-6م و الثلثاء 7-9م",
+        en: "mon 4–6 PM, tue 7–9 PM",
       },
-      hours: {
-        ar: "السبت والإثنين والأربعاء · ٥–١٠ مساءً",
-        en: "Sat, Mon, Wed · 5–10 PM",
-      },
-      phone: "01096480315",
-      directionsUrl: "https://maps.app.goo.gl/a1RBZsdtexvUvAZL9",
-      mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27628.496887425175!2d31.183459724105443!3d30.049418092559563!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14584131cac08c7d%3A0xbd00be7b9494a8f4!2sMohandessin%2C%20Giza%20Governorate!5e0!3m2!1sen!2seg!4v1796908543654!5m2!1sen!2seg",
+      phone: "010 68286277",
+      directionsUrl: "https://maps.app.goo.gl/e3nEDmn5iXVt1vFR8",
+      mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3447.7391711476007!2d31.455863!3d30.215991000000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14581b0885ceb81b%3A0xadbc91b06852a37!2z2K_Zg9iq2YjYsSDZhdit2YXYryDZiNis2K_ZiiAtINin2LPYqti02KfYsdmKINiq2LXYrdmK2K0g2KfZhNil2KjYtdin2LEg2YjYp9mE2YXZitin2Ycg2KfZhNio2YrYttin2KEg2YjYrNix2KfYrdin2Kog2KfZhNi02KjZg9mK2Kk!5e0!3m2!1sen!2seg!4v1796988865648!5m2!1sen!2seg",
     },
-    {
-      id: "nasrcity",
-      tabName: { ar: "مدينة نصر", en: "Nasr City" },
-      clinicName: { ar: "عيادة مدينة نصر", en: "Nasr City Clinic" },
-      image: "images/clinic-nasrcity.svg",
-      address: {
-        ar: "٤٥ شارع عباس العقاد، مدينة نصر، القاهرة",
-        en: "45 Abbas El-Akkad St., Nasr City, Cairo",
-      },
-      hours: {
-        ar: "الأحد والثلاثاء · ٤–٩ مساءً",
-        en: "Sun, Tue · 4–9 PM",
-      },
-      phone: "01096480315",
-      directionsUrl: "https://maps.app.goo.gl/biDT6iJoBNpn6cyT8",
-      mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453.3091442832397!2d31.335557676055622!3d30.056671917990553!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583e65c130f951%3A0xd2b9714b75fc3cb5!2sAbbas%20El-Akkad%2C%20Nasr%20City%2C%20Cairo%20Governorate!5e0!3m2!1sen!2seg!4v1796908255500!5m2!1sen!2seg",
-    },
-    {
-      id: "newcairo",
-      tabName: { ar: "التجمع الخامس", en: "Fifth Settlement" },
-      clinicName: { ar: "عيادة التجمع الخامس", en: "Fifth Settlement Clinic" },
-      image: "images/clinic-newcairo.svg",
-      address: {
-        ar: "شارع التسعين الشمالي، التجمع الخامس، القاهرة الجديدة",
-        en: "North 90th St., Fifth Settlement, New Cairo",
-      },
-      hours: {
-        ar: "الخميس والجمعة · ٢–٨ مساءً",
-        en: "Thu, Fri · 2–8 PM",
-      },
-      phone: "01096480315",
-      directionsUrl: "https://maps.app.goo.gl/gL6CvFHw1wB2GkLK6",
-      mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d32872.1116423687!2d31.38917915072856!3d30.0008305050379!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583cc75436d909%3A0x7f921d4528ec3e03!2sThe%205th%20Settlement%2C%20Industrial%20Area%2C%20New%20Cairo%201%2C%20Cairo%20Governorate!5e0!3m2!1sen!2seg!4v1796908637369!5m2!1sen!2seg",
-    },
-  ],
+],
 
   /* ---------------------------------------------------------------------------
      FAQ
      --------------------------------------------------------------------------- */
-  faq: [
-    {
-      question: {
-        ar: "كام سعر الكشف؟",
-        en: "How much is the consultation?",
-      },
-      answer: {
-        ar: "الكشف ٥٠٠ جنيه ويشمل متابعة مجانية خلال ١٤ يوم.",
-        en: "The fee is 500 EGP and includes one free follow-up within 14 days.",
-      },
+faq: [
+  {
+    question: {
+      ar: "إيه عمليات تصحيح الإبصار المتاحة؟",
+      en: "What vision correction procedures are available?",
     },
-    {
-      question: {
-        ar: "أجيب إيه معايا؟",
-        en: "What should I bring?",
-      },
-      answer: {
-        ar: "أي أشعة أو رنين أو تحاليل قديمة، وأسماء الأدوية اللي بتاخدها.",
-        en: "Any previous X-rays, MRI scans, lab results and your medication list.",
-      },
+    answer: {
+      ar: "تشمل خدمات تصحيح الإبصار الليزك والفيمتوليزك، ويتم تحديد التقنية المناسبة حسب فحص العين وتقييم الحالة.",
+      en: "Vision correction services include LASIK and Femto-LASIK. The suitable procedure is determined following a comprehensive eye examination.",
     },
-    {
-      question: {
-        ar: "هل هحتاج عملية؟",
-        en: "Will I need surgery?",
-      },
-      answer: {
-        ar: "أغلب الحالات بتتحسن بدون جراحة، والدكتور هيقولك بصراحة بعد الكشف.",
-        en: "Most cases improve without surgery. The doctor will tell you honestly after the examination.",
-      },
+  },
+  {
+    question: {
+      ar: "هل المياه البيضاء بتتعالج بالليزر؟",
+      en: "Can cataracts be treated with laser?",
     },
-    {
-      question: {
-        ar: "ينفع أغيّر ميعادي؟",
-        en: "Can I change my appointment?",
-      },
-      answer: {
-        ar: "أيوه، ابعتلنا على واتساب قبلها بيوم على الأقل.",
-        en: "Yes, just message us on WhatsApp at least a day before.",
-      },
+    answer: {
+      ar: "تتوفر تقنيات حديثة لعلاج المياه البيضاء، ويتم تحديد الطريقة الأنسب حسب حالة العين واحتياجات المريض.",
+      en: "Modern techniques are available for cataract treatment. The most suitable approach depends on the patient's eye condition and individual needs.",
     },
-  ]
+  },
+  {
+    question: {
+      ar: "إمتى أحتاج أزور دكتور الشبكية؟",
+      en: "When should I see a retinal specialist?",
+    },
+    answer: {
+      ar: "لو بتعاني من تغيرات في الرؤية أو عندك مشكلة معروفة في الشبكية، يُنصح بحجز كشف لتقييم الحالة وتحديد العلاج المناسب.",
+      en: "If you experience changes in vision or have a known retinal condition, an examination is recommended to assess your condition and determine appropriate treatment.",
+    },
+  },
+  {
+    question: {
+      ar: "إزاي أحجز موعد؟",
+      en: "How can I book an appointment?",
+    },
+    answer: {
+      ar: "تقدر تتواصل مع العيادة عن طريق واتساب أو الهاتف للاستفسار عن المواعيد المتاحة وتأكيد حجزك.",
+      en: "You can contact the clinic via WhatsApp or phone to inquire about available appointments and confirm your booking.",
+    },
+  },
+],
 };

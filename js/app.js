@@ -132,14 +132,14 @@ function renderDoctor() {
 }
 
 // Career entries -> #timeline
-function renderTimeline() {
-  $("#timeline").replaceChildren(...SITE_DATA.timeline.map((item) => {
-    const row = cloneTemplate("timeline-template");
-    $(".timeline-year", row).textContent = item.year;
-    setCopy($("span", row), item.text);
-    return row;
-  }));
-}
+// function renderTimeline() {
+//   $("#timeline").replaceChildren(...SITE_DATA.timeline.map((item) => {
+//     const row = cloneTemplate("timeline-template");
+//     $(".timeline-year", row).textContent = item.year;
+//     setCopy($("span", row), item.text);
+//     return row;
+//   }));
+// }
 
 // Services -> #service-list
 function renderServices() {
@@ -423,7 +423,7 @@ function start() {
   } catch {}
 
   renderDoctor();
-  renderTimeline();
+  // renderTimeline();
   renderServices();
   renderFaq();
   renderClinics();
