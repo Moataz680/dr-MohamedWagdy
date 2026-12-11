@@ -17,7 +17,7 @@ const SITE_DATA = {
       ar: "يقدم د. محمد وجدي خدمات متخصصة في تصحيح الإبصار بالليزك والفيمتوليزك، وعلاج المياه البيضاء بالليزر، وجراحات الشبكية، مع الحرص على تقييم كل حالة بعناية واختيار الحلول العلاجية المناسبة لتحقيق أفضل رعاية ممكنة لصحة العين.",
       en: "Dr. Mohamed Wagdy provides specialized care in LASIK and Femto-LASIK vision correction, laser cataract treatment, and retinal surgery. He emphasizes careful evaluation and individualized treatment approaches to support each patient's eye health and visual needs.",
     },
-    photo: "images/doctor_image.jpg", // hero portrait
+    photo: "images/doctor_image.webp", // hero portrait
     logo: "images/logo.svg", // header logo and browser-tab icon
   },
 
@@ -139,11 +139,12 @@ const SITE_DATA = {
       id: "obour",
       tabName: { ar: "العبور", en: "Obour" },
       clinicName: { ar: "عيادة العبور", en: "Obour Clinic" },
-      image: "images/clinic-mohandseen.svg",
-address: {
-  ar: "ميديكال ديستينيشن، محور العبور الرئيسي، العبور، القليوبية",
-  en: "Medical Destination, Main Obour Axis, Obour, Qalyubia, Egypt",
-},      hours: {
+      image: "images/clinic.svg", 
+      address: {
+        ar: "ميديكال ديستينيشن، محور العبور الرئيسي، العبور، القليوبية",
+        en: "Medical Destination, Main Obour Axis, Obour, Qalyubia, Egypt",
+      },     
+      hours: {
         ar: "الاثنين 4-6م و الثلثاء 7-9م",
         en: "mon 4–6 PM, tue 7–9 PM",
       },

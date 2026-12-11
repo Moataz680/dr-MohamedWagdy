@@ -181,7 +181,7 @@ function renderClinics() {
     panel.id = `panel-${clinic.id}`;
     panel.setAttribute("aria-labelledby", tab.id);
     $$("[data-clinic]", panel).forEach((element) => setCopy(element, clinic[element.dataset.clinic]));
-    $(".clinic-photo", panel).src = clinic.image;
+    // $(".clinic-photo", panel).src = clinic.image;
 
     const phone = clinicCallNumber(clinic);
     const callButton = $("[data-clinic-call]", panel);

@@ -319,12 +319,13 @@
     display: grid;
     gap: .8rem;
     align-content: start;
+    margin-bottom: 15rem;
 }
 
-.clinic-photo {
+/* .clinic-photo {
     border-radius: 8px;
     width: 100%;
-}
+} */
 
 .clinic-details {
     display: grid;
@@ -349,6 +350,9 @@
     .clinic-panel {
         grid-template-columns: 1fr;
     }
+    .clinic-info{
+    margin-bottom: 0rem;
+}
 }
 
 
