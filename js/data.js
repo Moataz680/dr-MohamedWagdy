@@ -56,7 +56,43 @@ const SITE_DATA = {
   /* ---------------------------------------------------------------------------
      CAREER TIMELINE
      --------------------------------------------------------------------------- */
-  timeline: [],
+  timeline: [
+    {
+  year: "2003",
+  text: {
+    ar: "تخرج في كلية الطب جامعة القاهرة",
+    en: "Graduated from Cairo University Faculty of Medicine",
+  },
+},
+{
+  year: "2008",
+  text: {
+    ar: "حصل على درجة الماجستير في طب وجراحة العيون",
+    en: "Earned a Master's Degree in Ophthalmology",
+  },
+},
+{
+  year: "2012",
+  text: {
+    ar: "تخصص في جراحات تصحيح الإبصار والليزك",
+    en: "Specialized in Refractive Surgery and LASIK",
+  },
+},
+{
+  year: "2016",
+  text: {
+    ar: "توسع في تخصص جراحات الشبكية والمياه البيضاء",
+    en: "Expanded expertise in Retinal and Cataract Surgery",
+  },
+},
+{
+  year: "2024",
+  text: {
+    ar: "يقدم خدمات متخصصة في تصحيح الإبصار وجراحات الشبكية",
+    en: "Providing specialized care in refractive and retinal surgery",
+  },
+},
+  ],
 
   /* ---------------------------------------------------------------------------
      SERVICES

@@ -175,7 +175,11 @@ a {
 .btn.btn-outline.btn-on-light {
     color: var(--color-primary);
 }
-
+.phone-number {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
 /* ---------------------------------------------------------------------------
    6. REDUCED MOTION
    Respect visitors who ask their system for less animation.
